@@ -1,0 +1,4 @@
+# O núcleo (estruturas/ e aplicacoes/) usa apenas a biblioteca padrão do Python.
+# Opcionais:
+matplotlib   # EditorDeFiguras.desenha() e docs/gerar_figuras.py
+reportlab    # docs/gerar_relatorio.py (gera o PDF do relatório)

@@ -1,0 +1,3 @@
+A estrutura de dados linear organiza itens em sequência.
+Uma lista encadeada liga cada item ao próximo item da lista.
+A fila é uma estrutura em que o primeiro item a entrar é o primeiro a sair.
