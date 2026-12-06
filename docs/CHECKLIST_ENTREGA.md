@@ -7,8 +7,8 @@ Prazo (confirmado pelo grupo; não consta no enunciado): **06/12/2026, 23h59**.
 | # | Item exigido | Situação | Onde / o que falta |
 |---|---|---|---|
 | 1 | Link do repositório (GitHub Classroom / GitLab) | **PENDENTE (grupo)** | Repositório do grupo: https://github.com/mateus-ma/trabalhos-ED26 (link já está na folha de rosto). O código desta tarefa **ainda não foi enviado** para lá: integrar na pasta `T1 - Estruturas de Datos Lineares/` (que contém o enunciado da Tarefa 05) e dar push |
-| 2 | Relatório de Análise Crítica em PDF (estruturas, módulos, rotinas, complexidades, problemas, conclusão) | **Gerado, aguardando revisão final do grupo** | `docs/relatorio.pdf` (sem folha de rosto) e `docs/relatorio_completo.pdf` (com), gerados por `docs/gerar_relatorio.py`. Depende de 2b e da validação das Figuras 1 e 2 |
-| 2b | Seção de post-mortem de IA: log de prompts + código bruto | **PENDENTE (grupo)** | §9.1 tem só os 2 prompts cujo texto está disponível; o grupo deve acrescentar os prompts que de fato usou (não inventar) e revisar o texto. Código bruto: `docs/evidencias/v0_codigo_bruto_ia/` (reconstituído por patch reverso, declarado na §9) |
+| 2 | Relatório de Análise Crítica em PDF (estruturas, módulos, rotinas, complexidades, problemas, conclusão) | **Gerado (revisão editorial feita), aguardando 2b** | `docs/relatorio.pdf` (sem folha de rosto) e `docs/relatorio_completo.pdf` (com), gerados por `docs/gerar_relatorio.py`. Pendências internas em `docs/PENDENCIAS_VALIDACAO.md` |
+| 2b | Seção de post-mortem de IA: log de prompts + código bruto | **PENDENTE (grupo)** | §10.1 tem só os 2 prompts cujo texto está disponível; o grupo deve acrescentar os prompts que de fato usou (não inventar). Código bruto: `docs/evidencias/v0_codigo_bruto_ia/` (reconstituído por patch reverso, declarado na §10). Ver B2/B3 em `docs/PENDENCIAS_VALIDACAO.md` |
 | 2c | Code review do código gerado pela IA | Pronto (sujeito à revisão do grupo) | relatório §9.3 |
 | 2d | Justificativa de refatoração | Pronto | relatório §9.4, `docs/evidencias/diff_v0_para_v1.patch` |
 | 2e | Evidência de testes (código refatorado melhora o gerado) | Pronto | relatório §9.5, `docs/evidencias/execucao_*.txt` |
@@ -17,8 +17,8 @@ Prazo (confirmado pelo grupo; não consta no enunciado): **06/12/2026, 23h59**.
 | 5 | Plano B: e-mail com PDF + link dentro do prazo | Informativo | milton@matematica.ufrj.br, até 06/12/2026 23h59 |
 | — | Histórico de commits rastreável (uso de IA) | **PENDENTE (grupo)** | O repositório começa com um único commit (`ad57d70`, 60 arquivos) com o projeto já refatorado; esse histórico **não** foi reescrito (declarado na §9). As alterações seguintes devem ir em commits incrementais. A evolução v0 → v1 está documentada em `docs/evidencias/` |
 | — | CI (GitHub Actions) | **PENDENTE (verificação)** | `.github/workflows/testes.yml` (movido de `docs/testes.yml`): Ubuntu 3.10–3.14 + Windows 3.12, falha se houver teste pulado, gera os PDFs. Só fica concluído depois de ver a execução passar no GitHub. Se o projeto entrar como subpasta do repositório do grupo, o workflow precisa ir para a raiz dele e usar `working-directory` |
-| — | Figuras 1 e 2 do enunciado (sweep) | **PENDENTE (validação humana)** | As imagens não estavam no PDF recebido; o sweep foi interpretado a partir do texto (relatório §6). O grupo vai validar |
-| — | Ambiente reproduzível | Pronto | `requirements.txt` (matplotlib), `requirements-dev.txt` (+ reportlab), `.python-version` (3.12), instruções no README. Suíte: **278 testes, 0 falhas, 0 pulados** em 3.10, 3.11, 3.12, 3.13 e 3.14 (`docs/evidencias/execucao_03_versoes_python.txt`). Sem matplotlib, 1 teste é pulado |
+| — | Figuras 1 e 2 do enunciado (concatenação e sweep) | Validado | O PDF do enunciado no repositório do grupo contém as figuras. Sweep validado pelo usuário; concatenação conferida com a Figura 1 (A1/A2/B1 em `docs/PENDENCIAS_VALIDACAO.md`) |
+| — | Ambiente reproduzível | Pronto | `requirements.txt` (matplotlib), `requirements-dev.txt` (+ reportlab), `.python-version` (3.12), instruções no README. Suíte: **293 testes, 0 falhas, 0 pulados** em 3.10, 3.11, 3.12, 3.13 e 3.14 (`docs/evidencias/execucao_05_versoes_python_suite_atual.txt`). Sem matplotlib, 4 testes são pulados |
 
 ## B. Requisitos de programação (classe abstrata `EstruturaLinear` + subclasses)
 
@@ -50,5 +50,6 @@ Prazo (confirmado pelo grupo; não consta no enunciado): **06/12/2026, 23h59**.
 | Problema | Módulo | Testes |
 |---|---|---|
 | Lista invertida (lista de listas simples; (linha, posição)) | `aplicacoes/lista_invertida.py` | `tests/test_lista_invertida.py` |
-| Editor de figuras: gerir lista, arquivo .txt/.csv, perímetro, translação, escala, concatenação, sweep, desenho | `aplicacoes/figura.py`, `editor_figuras.py` | `tests/test_figuras.py` |
+| Editor de figuras: gerir lista, arquivo .txt/.csv, perímetro, translação, escala, concatenação, sweep, desenho | `aplicacoes/figura.py`, `editor_figuras.py` | `tests/test_figuras.py`, `tests/test_terminal_figuras.py` |
+| Editor de figuras utilizável sem escrever código (interface de terminal) | `aplicacoes/terminal_figuras.py` (`python -m aplicacoes.terminal_figuras`) | `tests/test_terminal_figuras.py` (sessões completas de comandos) |
 | Fila do bandejão: previsão, contador regressivo, desistência, atraso/adiantamento, não comparecimento | `aplicacoes/bandejao.py` | `tests/test_bandejao.py` |

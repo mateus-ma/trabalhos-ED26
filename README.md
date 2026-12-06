@@ -3,9 +3,9 @@
 MAE014 (Top. Ciência de Dados: Estrutura de Dados) · UFRJ · 2026.2 · Prof. Milton R. Ramirez.
 Implementação em Python; o núcleo (`estruturas/`, `aplicacoes/`) só usa a biblioteca padrão.
 
-**Versão recomendada: Python 3.12** (`.python-version`). A suíte completa (278 testes, 0 falhas, 0 pulados) foi
+**Versão recomendada: Python 3.12** (`.python-version`). A suíte completa (293 testes, 0 falhas, 0 pulados) foi
 executada com sucesso em CPython **3.10, 3.11, 3.12, 3.13 e 3.14** no Windows 11
-(`docs/evidencias/execucao_03_versoes_python.txt`).
+(`docs/evidencias/execucao_05_versoes_python_suite_atual.txt`).
 
 ## Estrutura do repositório
 
@@ -18,8 +18,9 @@ estruturas/            hierarquia de classes (o "produto" principal)
 aplicacoes/            os três problemas do enunciado
   lista_invertida.py     índice de palavras: lista (simples) de listas (simples)
   geometria.py, figura.py, editor_figuras.py   editor de figuras planas
+  terminal_figuras.py    interface de terminal do editor (python -m aplicacoes.terminal_figuras)
   bandejao.py            problema da fila do bandejão
-tests/                 278 testes (unittest; 1 deles exige matplotlib)
+tests/                 293 testes (unittest; 4 deles exigem matplotlib)
 exemplos/              demos executáveis + benchmark
 dados/                 texto e figuras de exemplo (.txt / .csv)
 legado/                notebooks do professor + cópia fiel do código-base (objeto de estudo)
@@ -46,10 +47,10 @@ EstruturaLinear (ABC)
 
 | Arquivo | Conteúdo | Para quê |
 |---|---|---|
-| `requirements.txt` | `matplotlib` | desenhar figuras (`EditorDeFiguras.desenha`, `docs/gerar_figuras.py`) e o teste `test_desenha_com_matplotlib` |
+| `requirements.txt` | `matplotlib` | desenhar figuras (`EditorDeFiguras.desenha`, `docs/gerar_figuras.py`) e os testes que gravam PNG |
 | `requirements-dev.txt` | `requirements.txt` + `reportlab` | rodar a suíte completa e gerar os PDFs |
 
-Sem o matplotlib, 277 testes passam e 1 é **pulado**. Com `requirements-dev.txt` instalado, os 278 rodam.
+Sem o matplotlib, 289 testes passam e 4 são **pulados**. Com `requirements-dev.txt` instalado, os 293 rodam.
 
 ### Windows (PowerShell)
 
@@ -74,8 +75,9 @@ python -m pip install -r requirements-dev.txt
 ## Como usar
 
 ```bash
-python -m unittest discover -s tests -t . -v        # suíte completa: 278 testes, nenhum pulado
+python -m unittest discover -s tests -t . -v        # suíte completa: 293 testes, nenhum pulado
 python -m exemplos.demo_lista_invertida
+python -m aplicacoes.terminal_figuras dados/figuras_exemplo.csv   # editor de figuras interativo (digite 'ajuda')
 python -m exemplos.demo_editor_figuras              # grava SVGs em ./saida/
 python -m exemplos.demo_bandejao
 python -m exemplos.benchmark
@@ -97,6 +99,25 @@ l.insere_depois_da_chave(20, 25)               # chave ausente -> ChaveNaoEncont
 l.ordena()                                     # bolha, usando troca() de posições sucessivas
 resto = l.separa_na_posicao(2)                 # slices; l.concatena(resto) desfaz
 ```
+
+### Editor de figuras pelo terminal
+
+```text
+$ python -m aplicacoes.terminal_figuras
+figuras> cria caminho aberta 0,3 1,4 2,3 3,4
+figuras> cria A fechada 0,0 1,0 1,1 0,1
+figuras> cria B fechada 2,0 3,0 3,1 2,1
+figuras> mostra A                       # vértices e arestas numerados (a aresta i liga o vértice i ao i+1)
+figuras> altera caminho 3 3 5           # move o vértice 3 para (3, 5)
+figuras> concatena A B 1 3 A+B          # retângulo de 8 vértices
+figuras> sweep A 1 0,0 1,1 2,-1 3,2 4,3 5,1
+figuras> desenha                        # janela do matplotlib (feche-a para continuar)
+figuras> exporta figuras.svg            # ou .png
+figuras> salva minhas_figuras.csv
+figuras> sair
+```
+
+Um comando inválido (figura com linhas cruzadas, índice inexistente, ponto mal escrito) mostra o erro e não altera nada.
 
 ## Convenções importantes
 
