@@ -18,14 +18,14 @@ class Contrato:
     # ------------------------------------------------------------ básico
     def test_insere_busca_remove(self):
         t = self.nova()
-        self.assertTrue(t.insere(120066108, "Gabriel"))
-        self.assertTrue(t.insere(123224894, "Mateus"))
+        self.assertTrue(t.insere(925000001, "Ana"))
+        self.assertTrue(t.insere(925000002, "Bruno"))
         self.assertEqual(len(t), 2)
-        self.assertEqual(t.busca(120066108), "Gabriel")
-        self.assertIn(123224894, t)
+        self.assertEqual(t.busca(925000001), "Ana")
+        self.assertIn(925000002, t)
         self.assertNotIn(999, t)
-        self.assertEqual(t.remove(120066108), "Gabriel")
-        self.assertNotIn(120066108, t)
+        self.assertEqual(t.remove(925000001), "Ana")
+        self.assertNotIn(925000001, t)
         self.assertEqual(len(t), 1)
 
     def test_chave_ausente(self):
@@ -178,7 +178,7 @@ class Contrato:
         self.assertGreaterEqual(s.media_sondagens_busca, 1)
 
     def test_funcao_ruim_e_trocada_pela_politica(self):
-        ruim = Extracao(posicoes=[0, 1, 2])              # DRE "1AA......": poucos endereços
+        ruim = Extracao(posicoes=[0, 1, 2])              # DRE "9AA......": poucos endereços
         politica = PoliticaRehash(custo_max=4, janela=32)
         t = self.nova(capacidade=4001, funcao=ruim, politica=politica)
         dres = [int(f"1{ano}{i:06d}") for ano in (20, 21, 22) for i in range(0, 400_000, 1000)]

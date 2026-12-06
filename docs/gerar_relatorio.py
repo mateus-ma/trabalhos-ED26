@@ -314,9 +314,9 @@ def corpo():
             "alcancem posições distintas. Exemplo de uso:"),
           codigo('from hashing import cria_tabela, por_nome\n'
                  't = cria_tabela("duplo", capacidade=1000, funcao=por_nome("multiplicacao"))\n'
-                 't.insere(123224894, "Mateus")          # True: chave nova\n'
-                 't.insere(123224894, "outro", se_existir="ignora")   # False: duplicata (colisão com chave igual)\n'
-                 't.busca(123224894)  ->  "Mateus"        t.remove(123224894)  ->  "Mateus"')]
+                 't.insere(925000002, "Bruno")           # True: chave nova\n'
+                 't.insere(925000002, "outro", se_existir="ignora")   # False: duplicata (colisão com chave igual)\n'
+                 't.busca(925000002)  ->  "Bruno"         t.remove(925000002)  ->  "Bruno"')]
 
     # ============================================================ 3. FUNÇÕES
     s += [p("3. Funções de hash", H1),
@@ -394,7 +394,7 @@ def corpo():
     s += [p("6. Deduplicação de dados", H1),
           p("<b>Dataset.</b> Por não haver no enunciado um dataset indicado, o grupo usa um CSV sintético de alunos "
             "(" + cod("dados/alunos.csv") + ": dre, nome, curso, ano_ingresso, cr), gerado com semente fixa por "
-            + cod("dados/gerar_dataset.py") + ". Os nomes são fictícios. O gerador também grava o gabarito "
+            + cod("dados/gerar_dataset.py") + ". Nomes e DREs são inventados: os DREs começam com 9, formato que não existe nos DREs reais, e as listas de sorteio não incluem nomes dos integrantes. O gerador também grava o gabarito "
             f"({cod('dados/alunos_gabarito.json')}): {num(g.get('registros', 0), 0)} linhas, "
             f"{num(g.get('unicos', 0), 0)} registros distintos e {num(g.get('duplicatas', 0), 0)} duplicatas, das "
             f"quais {num(g.get('duplicatas_exatas', 0), 0)} são cópias exatas e {num(g.get('duplicatas_de_formatacao', 0), 0)} "
@@ -466,7 +466,7 @@ def corpo():
     ev = e3ev[0] if e3ev else None
     s += [p("7.3 E3 — quando trocar a função de hash", H2),
           p("Encadeamento exterior com DREs, em três cenários: função boa (universal); função ruim — extração dos "
-            "três primeiros dígitos do DRE, que só assumem poucos valores (\"1\" + ano de ingresso); e a mesma "
+            "três primeiros dígitos do DRE, que só assumem poucos valores (\"9\" + ano de ingresso); e a mesma "
             "função ruim com a política de troca (" + cod("custo_max = 8") + "). O redimensionamento continua "
             "ativo nos três: o fator de carga fica dentro do limite, e mesmo assim a função ruim degrada."),
           tabela([["Cenário", f"sondagens/inserção (n={num(ini['boa']['n'], 0)})",
@@ -607,7 +607,12 @@ def corpo():
                    "tempo da deduplicação.", "perfil de execução", cod("int.from_bytes(...) % p") + ", feito em C."],
                   ["5", "No E4, o tempo por registro da tabela crescia com n.", "análise do E4",
                    "Causa: coletas de lixo, não a tabela. Medição com o coletor desligado (como o "
-                   + cod("timeit") + ")."]],
+                   + cod("timeit") + ")."],
+                  ["6", "Os dados \"sintéticos\" não eram de fato inventados: o exemplo de uso e dois testes usavam o "
+                   "DRE real de um integrante, e o gerador sorteava DREs no formato real (\"1\" + ano), que podem "
+                   "coincidir com os de alunos de verdade.", "revisão do relatório",
+                   "DREs fictícios começam com 9 (formato inexistente); exemplos e testes usam DREs e nomes "
+                   "inventados; nomes dos integrantes fora das listas de sorteio."]],
                  [0.6, 6.4, 2.6, 7.4]),
           Spacer(1, 6),
           p("Trecho do v0 do achado 1 (a contagem só acontecia no ramo que não lança exceção):"),
@@ -620,7 +625,9 @@ def corpo():
             "independente do PYTHONHASHSEED, o que os testes conferem) e cerca de 35% mais rápida no total. A 5 não "
             "mudou o algoritmo, só a forma de medir, e foi documentada no próprio experimento. Na 2, a IA havia "
             "escrito uma expectativa errada sobre o próprio código; a falha do teste revelou a propriedade do duplo "
-            "hash discutida em 7.3."),
+            "hash discutida em 7.3. A 6 é de privacidade: dados de teste e de exemplo não devem expor dados reais de "
+            "ninguém; a troca de prefixo não altera as conclusões dos experimentos (as funções e os métodos se "
+            "comportam como antes)."),
           p("10.4 Avaliação", H2),
           p("A IA acelerou muito a parte repetitiva (seis tabelas com a mesma interface, experimentos, figuras, este "
             "relatório) e propôs uma arquitetura coerente. Os erros que deixou passar não seriam vistos sem testes "
