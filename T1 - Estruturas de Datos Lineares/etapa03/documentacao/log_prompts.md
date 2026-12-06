@@ -1,0 +1,17 @@
+# Registro inicial de IA
+
+Data: 06/12/2026.
+
+Prompt do usuário: “Vamos desenvolver em python. Façamos o trabalho conforme o seu cronograma. Me faça perguntas sempre que for necessário”.
+
+Preferências posteriores: Python intermediário, Tkinter, código comentado e explicação objetiva, entrega em 06/12/2026.
+
+Código inicial gerado: estruturas/estrutura_linear.py. Preservar esta versão em um commit antes de refatorar.
+
+Revisão inicial: Bubble Sort com acesso indexado pode custar O(n³) em listas encadeadas. Proposta: percorrer nós diretamente, mantendo troca adjacente, para O(n²). Ainda não implementada nem comparada.
+
+Testes: python -m pytest -q — 6 aprovados em 0,06 s no ambiente da IA. Classe auxiliar usa lista nativa apenas para testes. Não constitui validação das futuras listas encadeadas.
+
+## Etapa 03
+Solicitação: prosseguir com a implementação na branch desenvolvimento-t1, usando Python e Streamlit.
+Código inicial da etapa 02 preservado em estrutura_linear.py. A ordenação indexada tem custo cúbico no pior caso. A ListaSimples sobrescreve a ordenação com percurso direto dos nós, custo quadrático. Os testes comparam as duas versões e verificam ausência de acesso indexado na versão otimizada. A transferência de listas é destrutiva para a origem. Revisão humana e validação da interface ainda pendentes.
