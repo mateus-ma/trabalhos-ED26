@@ -2,18 +2,23 @@
 
 ## A. Produtos da entrega
 
+Prazo (confirmado pelo grupo; não consta no enunciado): **06/12/2026, 23h59**.
+
 | # | Item exigido | Situação | Onde / o que falta |
 |---|---|---|---|
-| 1 | Link do repositório (GitHub Classroom / GitLab) | **PENDENTE (grupo)** | Criar o repositório remoto, dar `git push` e colar o link no relatório (`docs/gerar_relatorio.py`, variável `LINK_REPOSITORIO`) |
-| 2 | Relatório de Análise Crítica em PDF (estruturas, módulos, rotinas, complexidades, problemas, conclusão) | Pronto | `docs/relatorio.pdf` (gerado por `docs/gerar_relatorio.py`) |
-| 2b | Seção de post-mortem de IA: log de prompts + código bruto | Pronto (ver ressalva no relatório, seção 9) | `docs/relatorio.pdf` §9.1–9.2, `docs/evidencias/v0_codigo_bruto_ia/` |
-| 2c | Code review do código gerado pela IA | Pronto | relatório §9.3 |
+| 1 | Link do repositório (GitHub Classroom / GitLab) | **PENDENTE (grupo)** | Repositório do grupo: https://github.com/mateus-ma/trabalhos-ED26 (link já está na folha de rosto). O código desta tarefa **ainda não foi enviado** para lá: integrar na pasta `T1 - Estruturas de Datos Lineares/` (que contém o enunciado da Tarefa 05) e dar push |
+| 2 | Relatório de Análise Crítica em PDF (estruturas, módulos, rotinas, complexidades, problemas, conclusão) | **Gerado, aguardando revisão final do grupo** | `docs/relatorio.pdf` (sem folha de rosto) e `docs/relatorio_completo.pdf` (com), gerados por `docs/gerar_relatorio.py`. Depende de 2b e da validação das Figuras 1 e 2 |
+| 2b | Seção de post-mortem de IA: log de prompts + código bruto | **PENDENTE (grupo)** | §9.1 tem só os 2 prompts cujo texto está disponível; o grupo deve acrescentar os prompts que de fato usou (não inventar) e revisar o texto. Código bruto: `docs/evidencias/v0_codigo_bruto_ia/` (reconstituído por patch reverso, declarado na §9) |
+| 2c | Code review do código gerado pela IA | Pronto (sujeito à revisão do grupo) | relatório §9.3 |
 | 2d | Justificativa de refatoração | Pronto | relatório §9.4, `docs/evidencias/diff_v0_para_v1.patch` |
 | 2e | Evidência de testes (código refatorado melhora o gerado) | Pronto | relatório §9.5, `docs/evidencias/execucao_*.txt` |
-| 3 | Folha de rosto: nomes completos + DRE + link do GitHub | **PENDENTE (grupo)** | Preencher `INTEGRANTES` em `docs/gerar_relatorio.py` e regenerar. Cada integrante posta a folha de rosto (página 1); só UM posta o relatório completo |
-| 4 | Relatório postado no AVA **e** no repositório | Metade pronta | PDF já está em `docs/relatorio.pdf`; falta a postagem no AVA@UFRJ |
-| 5 | Plano B: e-mail com PDF + link dentro do prazo | Informativo | milton@matematica.ufrj.br (o prazo não consta no enunciado — confirmar) |
-| — | Histórico de commits rastreável (uso de IA) | **PENDENTE (grupo)** | Commitar de forma incremental daqui em diante; o histórico anterior à entrega não existe no repositório |
+| 3 | Folha de rosto: nomes completos + DRE + link do GitHub | Pronto | `docs/folha_rosto.pdf` (documento independente, 1 página). **Cada integrante posta a folha de rosto; só UM posta o relatório completo** |
+| 4 | Relatório postado no AVA **e** no repositório | **PENDENTE (grupo)** | PDFs gerados em `docs/`; falta o push para o repositório do grupo e a postagem no AVA@UFRJ |
+| 5 | Plano B: e-mail com PDF + link dentro do prazo | Informativo | milton@matematica.ufrj.br, até 06/12/2026 23h59 |
+| — | Histórico de commits rastreável (uso de IA) | **PENDENTE (grupo)** | O repositório começa com um único commit (`ad57d70`, 60 arquivos) com o projeto já refatorado; esse histórico **não** foi reescrito (declarado na §9). As alterações seguintes devem ir em commits incrementais. A evolução v0 → v1 está documentada em `docs/evidencias/` |
+| — | CI (GitHub Actions) | **PENDENTE (verificação)** | `.github/workflows/testes.yml` (movido de `docs/testes.yml`): Ubuntu 3.10–3.14 + Windows 3.12, falha se houver teste pulado, gera os PDFs. Só fica concluído depois de ver a execução passar no GitHub. Se o projeto entrar como subpasta do repositório do grupo, o workflow precisa ir para a raiz dele e usar `working-directory` |
+| — | Figuras 1 e 2 do enunciado (sweep) | **PENDENTE (validação humana)** | As imagens não estavam no PDF recebido; o sweep foi interpretado a partir do texto (relatório §6). O grupo vai validar |
+| — | Ambiente reproduzível | Pronto | `requirements.txt` (matplotlib), `requirements-dev.txt` (+ reportlab), `.python-version` (3.12), instruções no README. Suíte: **278 testes, 0 falhas, 0 pulados** em 3.10, 3.11, 3.12, 3.13 e 3.14 (`docs/evidencias/execucao_03_versoes_python.txt`). Sem matplotlib, 1 teste é pulado |
 
 ## B. Requisitos de programação (classe abstrata `EstruturaLinear` + subclasses)
 
