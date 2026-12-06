@@ -1,0 +1,9 @@
+4 figuras carregadas
+  quadradoA  perímetro = 4.000
+  quadradoB  perímetro = 4.000
+  triangulo  perímetro = 6.472
+  caminho    perímetro = 4.243
+
+concatenação: 8 vértices, perímetro 8.0
+sweep: 8 vértices, área 4.0
+SVGs gravados em /mnt/attach/outputs/tarefa05-estruturas-lineares/saida

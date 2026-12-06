@@ -1,0 +1,4 @@
+# Os PDFs gerados pelo reportlab são só ASCII (sem bytes nulos) e o Git os detectaria como texto:
+# com core.autocrlf=true (padrão do Git para Windows) o checkout trocaria LF por CRLF e corromperia o PDF.
+*.pdf binary
+*.png binary

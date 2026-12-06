@@ -1,0 +1,6 @@
+FAIL: test_concatena_circular_em_dupla_nao_corrompe_nenhuma_das_duas (tests.test_contrato_listas.TesteEspecificos.test_concatena_circular_em_dupla_nao_corrompe_nenhuma_das_duas)
+FAIL: test_concatena_com_copia_e_com_outro_tipo (tests.test_contrato_listas.TesteFila.test_concatena_com_copia_e_com_outro_tipo)
+FAIL: test_atraso_consideravel_aumenta_previsoes (tests.test_bandejao.TesteBandejao.test_atraso_consideravel_aumenta_previsoes)
+FAIL: test_aviso_compara_com_a_ultima_previsao_informada (tests.test_bandejao.TesteBandejao.test_aviso_compara_com_a_ultima_previsao_informada)
+Ran 271 tests in 0.575s
+FAILED (failures=4)
