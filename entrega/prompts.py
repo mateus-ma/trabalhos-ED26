@@ -26,6 +26,7 @@ from typing import Dict, Iterable, List, Optional
 # Primeira mensagem da T3 (a sessão começou no projeto da T1).
 INICIO_T3 = "2026-12-06T21:41:37Z"
 PREFIXO = "log_de_prompts_"
+_ABSOLUTO_WINDOWS = re.compile(r"^[A-Za-z]:[\\/]")
 _ANEXOS = re.compile(r"<(system-reminder|ide_[a-z_]+)>.*?</\1>", re.S)
 
 
@@ -44,8 +45,14 @@ class Prompt:
 
 
 def pasta_de_projeto(caminho: str) -> str:
-    """Nome da pasta que o Claude Code usa para um diretório de trabalho."""
-    return re.sub(r"[^A-Za-z0-9]", "-", os.path.abspath(caminho))
+    """Nome da pasta que o Claude Code usa para um diretório de trabalho.
+
+    Um caminho já absoluto no estilo Windows (``c:\\...``) é usado como está: no Linux,
+    ``os.path.abspath`` o trataria como relativo e prefixaria o diretório atual.
+    """
+    if not _ABSOLUTO_WINDOWS.match(caminho):
+        caminho = os.path.abspath(caminho)
+    return re.sub(r"[^A-Za-z0-9]", "-", caminho)
 
 
 def pastas_candidatas(raiz_t3: str, base: Optional[str] = None) -> List[str]:
