@@ -60,12 +60,20 @@ class EditorDeFiguras:
 
     def concatena(self, nome_a, nome_b, i, j, nome_novo: Optional[str] = None,
                   remove_originais: bool = False) -> Figura:
+        """Cria a figura concatenada e a acrescenta à lista.
+
+        Tudo é verificado antes de qualquer mudança: se a concatenação ou o
+        nome novo forem inválidos, a lista de figuras permanece intacta. Com
+        ``remove_originais``, o nome novo pode reaproveitar o de uma original.
+        """
         nova = self.figura(nome_a).concatena(self.figura(nome_b), i, j, nome_novo)
+        liberados = {nome_a, nome_b} if remove_originais else set()
+        if nova.nome in self._figuras and nova.nome not in liberados:
+            raise ValueError(f"já existe figura chamada {nova.nome!r}")
         if remove_originais:
             self.remove(nome_a)
-            self.remove(nome_b)
-        if nova.nome in self._figuras:
-            raise ValueError(f"já existe figura chamada {nova.nome!r}")
+            if nome_b != nome_a:
+                self.remove(nome_b)
         self._figuras.insere_no_fim(nova)
         return nova
 
@@ -162,27 +170,40 @@ class EditorDeFiguras:
             f.write(self.svg(nomes))
 
     def desenha(self, arquivo: Optional[str] = None,
-                nomes: Optional[Sequence[str]] = None) -> None:
-        """Desenha na tela (ou salva em ``arquivo``) com matplotlib, se instalado."""
+                nomes: Optional[Sequence[str]] = None, indices: bool = False) -> None:
+        """Desenha na tela (ou salva em ``arquivo``) com matplotlib, se instalado.
+
+        Para gravar em arquivo usa uma ``matplotlib.figure.Figure`` avulsa, sem
+        ``pyplot`` e sem trocar o backend: assim, depois de salvar um PNG, o
+        desenho na tela continua funcionando na mesma sessão. Com ``indices``,
+        cada vértice é rotulado com sua posição (útil para escolher arestas).
+        """
+        figs = self._selecionadas(nomes)
         try:
-            import matplotlib
             if arquivo:
-                matplotlib.use("Agg")
-            import matplotlib.pyplot as plt
+                from matplotlib.figure import Figure as FiguraMpl
+                fig = FiguraMpl()
+                ax = fig.add_subplot()
+            else:
+                import matplotlib.pyplot as plt
+                fig, ax = plt.subplots()
         except ImportError as e:    # pragma: no cover
             raise RuntimeError("matplotlib não instalado; use exporta_svg()") from e
-        fig, ax = plt.subplots()
-        for f in self._selecionadas(nomes):
+        for f in figs:
             xs = [p.x for p in f.pontos]
             ys = [p.y for p in f.pontos]
             if f.fechada:
                 xs, ys = xs + xs[:1], ys + ys[:1]
-            ax.plot(xs, ys, marker="o", label=f.nome)
+            linha, = ax.plot(xs, ys, marker="o", label=f.nome)
+            if indices:
+                for k, p in enumerate(f.pontos):
+                    ax.annotate(str(k), (p.x, p.y), xytext=(4, 4), textcoords="offset points",
+                                fontsize=8, color=linha.get_color())
         ax.set_aspect("equal")
         ax.grid(True, alpha=0.3)
-        ax.legend()
+        if figs:
+            ax.legend()
         if arquivo:
             fig.savefig(arquivo, dpi=120)
-            plt.close(fig)
         else:                        # pragma: no cover
             plt.show()
