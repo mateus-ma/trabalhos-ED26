@@ -8,7 +8,7 @@ por que uma pendência foi encerrada.
 - Última auditoria: 06/12/2026, na auditoria funcional do editor de figuras (após a revisão editorial do relatório).
 - Situações possíveis: **pendente** · **validada** (conferida e correta) · **resolvida** (havia um problema e ele foi tratado).
 
-Resumo das pendências abertas: A4, A8, B2, B3, B10, C2, C3, C4, C7, D3, D4, D5, D6, D7.
+Resumo das pendências abertas: A4, A8, B2, B3, B10, C4, C7, D3, D4, D5, D7.
 
 ---
 
@@ -45,8 +45,8 @@ Resumo das pendências abertas: A4, A8, B2, B3, B10, C2, C3, C4, C7, D3, D4, D5,
 | # | Descrição | Por que verificar | Evidência / arquivo | Situação | Ação para encerrar |
 |---|---|---|---|---|---|
 | C1 | Suíte em CPython 3.10, 3.11, 3.12, 3.13 e 3.14 no Windows 11 (com matplotlib e reportlab) | Declarar compatibilidade só com execução real | `docs/evidencias/execucao_05_versoes_python_suite_atual.txt` (293 testes; o `execucao_03` registra a suíte anterior, de 278) | **Validada** | — |
-| C2 | Linux (Ubuntu) e Windows no CI | Nunca executado fora desta máquina | `.github/workflows/testes.yml` | **Pendente** | Push para um repositório com Actions e conferir a execução |
-| C3 | CI nunca rodou no GitHub | Não considerar a CI concluída sem a execução | idem | **Pendente** | Idem C2 |
+| C2 | Linux (Ubuntu) e Windows no CI | Nunca executado fora desta máquina | `.github/workflows/testes.yml`; execução do commit `3490ae6` no GitHub Actions de `RamonBRK/tarefa05-estruturas-lineares` | **Validada** (CI aprovado, conferido pelo usuário em 06/12/2026) | — |
+| C3 | CI nunca rodou no GitHub | Não considerar a CI concluída sem a execução | idem | **Validada** (primeira execução aprovada após o push de 06/12/2026) | — |
 | C4 | Se o projeto entrar como subpasta do repositório do grupo, o workflow não roda onde está | O GitHub só lê `.github/workflows/` na raiz | `.github/workflows/testes.yml` | **Pendente (depende de D3)** | Mover o workflow para a raiz do repositório do grupo e usar `working-directory: "T1 - Estruturas de Datos Lineares/..."` |
 | C5 | Versão-base Python 3.12; dependências separadas | Decisão registrada | `.python-version`, `requirements.txt` (matplotlib), `requirements-dev.txt` (+ reportlab) | **Resolvida** (decisão) | — |
 | C6 | PDFs são só ASCII e seriam tratados como texto pelo Git (CRLF corromperia) | Integridade dos PDFs no checkout Windows | `.gitattributes` (`*.pdf binary`, `*.png binary`) | **Resolvida** | — |
@@ -61,7 +61,7 @@ Resumo das pendências abertas: A4, A8, B2, B3, B10, C2, C3, C4, C7, D3, D4, D5,
 | D3 | Integração no repositório do grupo `mateus-ma/trabalhos-ED26`, pasta `T1 - Estruturas de Datos Lineares/` | O enunciado exige o link e o relatório no repositório | Repositório local: `origin` = `RamonBRK/tarefa05-estruturas-lineares` | **Pendente (autorização do usuário)** | Escolher a forma (subtree merge em branch + PR, ou cópia) e quem faz o push |
 | D4 | Postagem no AVA | Exigência da entrega | — | **Pendente** | Cada integrante posta `folha_rosto.pdf`; apenas um posta `relatorio_completo.pdf` |
 | D5 | Plano B por e-mail | Indisponibilidade do AVA no prazo | milton@matematica.ufrj.br | **Pendente** (só se necessário) | Enviar PDF + link dentro do prazo |
-| D6 | Commits desta revisão | Rastreabilidade incremental | `git status` | **Pendente (autorização do usuário)** | Revisar e autorizar os commits: (1) correções D1/D2 + interface de terminal + testes; (2) relatório, PDFs, evidências 04/05, README, checklist, este documento |
+| D6 | Commits desta revisão | Rastreabilidade incremental | `638fd75` (correções D1/D2, interface de terminal, testes) e `3490ae6` (relatório, PDFs, evidências 04/05, README, checklist, este documento), enviados ao `origin` | **Resolvida** | — |
 | D7 | `CLAUDE.md` não versionado | Ajuda na rastreabilidade do uso de IA, mas registra instruções internas | `CLAUDE.md` | **Pendente (decisão do usuário)** | Decidir se entra no repositório |
 | D8 | Histórico do Git começa em `ad57d70` (projeto inteiro) | O enunciado pede histórico rastreável | `git log` | **Resolvida** (decisão: não reescrever o histórico; seguem-se commits incrementais) | — |
 | D9 | `docs/figuras/sweep_antes.png` e `sweep_depois.png` não aparecem mais no relatório | Arquivos sem uso no relatório | `docs/figuras/`, `docs/gerar_figuras.py` | **Resolvida** (decisão: mantidos; continuam sendo gerados) | — |
