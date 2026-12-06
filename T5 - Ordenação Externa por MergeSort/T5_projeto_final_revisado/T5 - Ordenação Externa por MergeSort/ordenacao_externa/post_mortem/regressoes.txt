@@ -1,0 +1,8 @@
+v1 duplicado ACEITO
+v1 NaN ACEITO
+v1 CSV malformado ACEITO
+v1 saída anterior preservada: False
+v2 duplicado REJEITADO ValueError
+v2 NaN REJEITADO ValueError
+v2 CSV malformado REJEITADO Error
+v2 saída anterior preservada: True

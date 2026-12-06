@@ -1,0 +1,6 @@
+test_both_orders (test_external_merge_sort.InitialTests.test_both_orders) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.013s
+
+OK

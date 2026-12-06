@@ -1,0 +1,20 @@
+test_atomic_failure (test_external_merge_sort.SortTests.test_atomic_failure) ... ok
+test_cleanup (test_external_merge_sort.SortTests.test_cleanup) ... ok
+test_decimal (test_external_merge_sort.SortTests.test_decimal) ... ok
+test_decimal_nonfinite (test_external_merge_sort.SortTests.test_decimal_nonfinite) ... ok
+test_duplicate_header (test_external_merge_sort.SortTests.test_duplicate_header) ... ok
+test_empty (test_external_merge_sort.SortTests.test_empty) ... ok
+test_header_only (test_external_merge_sort.SortTests.test_header_only) ... ok
+test_invalid_column (test_external_merge_sort.SortTests.test_invalid_column) ... ok
+test_invalid_rows (test_external_merge_sort.SortTests.test_invalid_rows) ... ok
+test_malformed_csv (test_external_merge_sort.SortTests.test_malformed_csv) ... ok
+test_orders_stability_odd_runs (test_external_merge_sort.SortTests.test_orders_stability_odd_runs) ... ok
+test_oversize (test_external_merge_sort.SortTests.test_oversize) ... ok
+test_same_file (test_external_merge_sort.SortTests.test_same_file) ... ok
+test_single (test_external_merge_sort.SortTests.test_single) ... ok
+test_text_and_csv (test_external_merge_sort.SortTests.test_text_and_csv) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.032s
+
+OK
