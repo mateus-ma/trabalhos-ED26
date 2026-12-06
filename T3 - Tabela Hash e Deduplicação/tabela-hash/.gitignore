@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+saida/
+.vscode/
+.venv/
+# Estado local do roteiro da entrega (muda a cada execução; ver entrega/__init__.py)
+entrega/estado.json
+entrega/estado.json.tmp

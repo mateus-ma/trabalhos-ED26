@@ -1,0 +1,8 @@
+{
+  "registros": 25000,
+  "unicos": 20000,
+  "duplicatas": 5000,
+  "duplicatas_exatas": 3027,
+  "duplicatas_de_formatacao": 1973,
+  "semente": 2026
+}

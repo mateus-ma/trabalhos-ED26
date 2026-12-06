@@ -1,0 +1,4 @@
+# Dependências de DESENVOLVIMENTO: tudo de requirements.txt + geração dos PDFs.
+# Instale este arquivo para rodar o roteiro completo da entrega (python -m entrega).
+-r requirements.txt
+reportlab>=5.1

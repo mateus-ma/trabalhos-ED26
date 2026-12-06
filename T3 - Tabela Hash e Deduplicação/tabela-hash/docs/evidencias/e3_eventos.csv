@@ -1,0 +1,2 @@
+cenario,n,m,custo_medio,funcao_antes,funcao_depois
+ruim + politica,162,197,13.5469,"Extracao(posicoes=[0, 1, 2])","Universal(a=1312494765889401334, b=1849897281939139295)"

@@ -1,0 +1,14 @@
+E4 - deduplicação: tabela hash (encadeamento exterior, função universal) x merge sort
+Datasets sintéticos (dados/gerar_dataset.gera), 25% de linhas duplicadas; resultados conferidos (iguais); tempos com o coletor de lixo desligado
+Python 3.12.10 (CPython), Windows 11, AMD64
+
+registros  unicos  hash_sondagens_por_registro  ordenacao_comparacoes_por_registro  hash_ms   ordenacao_ms
+---------  ------  ---------------------------  ----------------------------------  --------  ------------
+     1250    1000                        1.277                              10.366    16.270        10.128
+     2500    2000                        1.220                              11.365    30.824        18.733
+     6250    5000                        1.261                              12.661    82.958        58.871
+    12500   10000                        1.258                              13.661   152.778       132.471
+    25000   20000                        1.260                              14.666   380.320       286.683
+    62500   50000                        1.263                              15.713   844.327       752.424
+   125000  100000                        1.260                              16.717  1749.822      1734.985
+   250000  200000                        1.261                              17.714  3375.885      3635.629

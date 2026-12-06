@@ -1,0 +1,144 @@
+--- v0/aplicacoes/deduplicacao.py
++++ final/aplicacoes/deduplicacao.py
+@@ -118,8 +118,9 @@
+             linha_atual[0] = i
+             if len(registro) != len(cabecalho):
+                 raise ValueError(f"registro {i} tem {len(registro)} campos; o cabeçalho tem {len(cabecalho)}")
+-            if tabela.insere(chave_de(registro), (i, list(registro)), se_existir="ignora"):
+-                resultado.unicos.append(list(registro))
++            copia = list(registro)                     # um só objeto: na tabela e na saída
++            if tabela.insere(chave_de(registro), (i, copia), se_existir="ignora"):
++                resultado.unicos.append(copia)
+             resultado.lidos += 1
+         resultado.estatisticas = tabela.stats
+         resultado.eventos = tabela.eventos
+--- v0/experimentos/dedup.py
++++ final/experimentos/dedup.py
+@@ -3,22 +3,27 @@
+ E4 - escala: hash (O(n)) × ordenação com merge sort (O(n log n)), em datasets
+ sintéticos de tamanhos crescentes. A medida principal é o número de
+ operações por registro (sondagens na tabela; comparações na ordenação), que
+-não depende da máquina; o tempo é registrado como complemento. As duas
+-soluções devem produzir exatamente os mesmos registros.
++não depende da máquina; o tempo é registrado como complemento, medido com o
++coletor de lixo desligado (como faz o ``timeit``): com ele ligado, as coletas
++completas crescem com o número de objetos vivos e mascaram o custo da tabela.
++As duas soluções devem produzir exatamente os mesmos registros.
+ 
+ E5 - o dataset da entrega (``dados/alunos.csv``) deduplicado com cada método
+ de colisão; o resultado é conferido com o gabarito do gerador.
+ """
++import gc
+ import json
+ 
+ from aplicacoes.deduplicacao import (Deduplicador, deduplica_arquivo, deduplica_por_ordenacao,
+                                      escreve_csv)
+ from dados.gerar_dataset import CABECALHO, gera
++from hashing import Universal
+ 
+ from .comum import (DATASET, GABARITO, RAIZ, Cronometro, ambiente, garante_dataset, grava_csv,
+                     grava_texto, progresso, tabela_texto)
+ 
+-TAMANHOS = [1_000, 2_000, 5_000, 10_000, 20_000, 50_000, 100_000]
++TAMANHOS = [1_000, 2_000, 5_000, 10_000, 20_000, 50_000, 100_000, 200_000]
++SEMENTE = 2026     # função universal sorteada com semente fixa: resultados reproduzíveis
+ METODOS = ["exterior", "interior", "linear", "quadratica", "duplo", "baldes"]
+ SAIDA_DEDUP = "saida/alunos_sem_duplicatas.csv"
+ 
+@@ -27,11 +32,16 @@
+     linhas = []
+     for unicos in tamanhos:
+         registros, _ = gera(unicos=unicos, semente=unicos)
+-        dedup = Deduplicador()
+-        with Cronometro() as ch:
+-            r = dedup.processa(CABECALHO, registros, n_estimado=len(registros))
+-        with Cronometro() as co:
+-            unicos_ord, comparacoes = deduplica_por_ordenacao(registros, dedup.funcao_chave(CABECALHO))
++        dedup = Deduplicador(funcao=Universal(semente=SEMENTE))
++        gc.collect()
++        gc.disable()
++        try:
++            with Cronometro() as ch:
++                r = dedup.processa(CABECALHO, registros, n_estimado=len(registros))
++            with Cronometro() as co:
++                unicos_ord, comparacoes = deduplica_por_ordenacao(registros, dedup.funcao_chave(CABECALHO))
++        finally:
++            gc.enable()
+         if [list(x) for x in unicos_ord] != r.unicos:
+             raise AssertionError(f"hash e ordenação discordam para n={len(registros)}")
+         n = len(registros)
+@@ -45,7 +55,7 @@
+     grava_texto("e4_dedup_hash_x_ordenacao.txt",
+                 "E4 - deduplicação: tabela hash (encadeamento exterior, função universal) x merge sort\n"
+                 "Datasets sintéticos (dados/gerar_dataset.gera), 25% de linhas duplicadas; "
+-                "resultados conferidos (iguais)\n" f"{ambiente()}\n\n" + tabela_texto(linhas, campos))
++                "resultados conferidos (iguais); tempos com o coletor de lixo desligado\n" f"{ambiente()}\n\n" + tabela_texto(linhas, campos))
+     return linhas
+ 
+ 
+@@ -56,7 +66,7 @@
+     linhas = []
+     for metodo in METODOS:
+         with Cronometro() as c:
+-            r = deduplica_arquivo(DATASET, None, metodo=metodo)
++            r = deduplica_arquivo(DATASET, None, metodo=metodo, funcao=Universal(semente=SEMENTE))
+         s = r.estatisticas
+         linhas.append({"metodo": metodo, "lidos": r.lidos, "unicos": r.n_unicos,
+                        "duplicatas": r.n_duplicatas, "confere_gabarito": r.n_unicos == gabarito["unicos"]
+@@ -67,7 +77,7 @@
+         if metodo == "exterior":
+             escreve_csv(f"{RAIZ}/{SAIDA_DEDUP}", r.cabecalho, r.unicos)
+             exemplos = r.duplicatas[:5]
+-    por_dre = deduplica_arquivo(DATASET, None, colunas=["dre"])
++    por_dre = deduplica_arquivo(DATASET, None, colunas=["dre"], funcao=Universal(semente=SEMENTE))
+     campos = list(linhas[0].keys())
+     grava_csv("e5_dedup_dataset.csv", linhas, campos)
+     grava_texto("e5_dedup_dataset.txt",
+--- v0/hashing/base.py
++++ final/hashing/base.py
+@@ -220,7 +220,6 @@
+             self.stats.colisoes += colidiu
+             self._depois_de_inserir(sondagens)
+             return True
+-        self.stats.duplicatas += 1
+         return False
+ 
+     def busca(self, chave: Any, padrao: Any = _FALTA) -> Any:
+@@ -290,7 +289,12 @@
+ 
+     # ------------------------------------------------------------------ chave igual
+     def _trata_igual(self, entrada: Entrada, chave: Any, dado: Any, se_existir: str) -> str:
+-        """Colisão com chave igual (duplicata): aplica a política e avisa ``ao_duplicar``."""
++        """Colisão com chave igual (duplicata): aplica a política e avisa ``ao_duplicar``.
++
++        A duplicata é contada aqui, onde é detectada, inclusive quando a
++        política é ``"erro"`` (a tentativa rejeitada também é uma duplicata).
++        """
++        self.stats.duplicatas += 1
+         if se_existir == "erro":
+             raise ChaveDuplicadaError(chave)
+         if self.ao_duplicar is not None:
+--- v0/hashing/chaves.py
++++ final/hashing/chaves.py
+@@ -15,15 +15,16 @@
+ from typing import Any
+ 
+ PRIMO_MERSENNE = (1 << 61) - 1
+-_BASE_TEXTO = 1_000_003            # base do polinômio para textos (primo)
+ _BASE_TUPLA = 1_000_000_007        # base do polinômio para tuplas (primo)
+ 
+ 
+ def _texto_para_inteiro(texto: str) -> int:
+-    h = 0
+-    for byte in texto.encode("utf-8"):
+-        h = (h * _BASE_TEXTO + byte + 1) % PRIMO_MERSENNE
+-    return h
++    """Polinômio de base 256 sobre os bytes UTF-8, módulo 2**61 − 1.
++
++    ``int.from_bytes`` faz a conta em C; o laço byte a byte em Python era o
++    gargalo da deduplicação (quase metade do tempo total).
++    """
++    return int.from_bytes(texto.encode("utf-8"), "big") % PRIMO_MERSENNE
+ 
+ 
+ def chave_para_inteiro(chave: Any) -> int:
