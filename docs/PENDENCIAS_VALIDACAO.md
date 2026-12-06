@@ -13,12 +13,13 @@ Controle interno (o relatório não menciona pendências). Ao resolver um item, 
 - [x] **P5 — Prazo.** O mesmo da T1: 06/12/2026 23h59. (usuário, 06/12/2026)
 
 ## Integração
-- [ ] **I1 — Git do projeto.** O projeto ainda não é um repositório git (passo `git`). `git init`, commit e push
-  dependem de autorização.
-- [ ] **I2 — Repositório do grupo.** Decidido (usuário, 06/12/2026): o mesmo da T1, https://github.com/mateus-ma/trabalhos-ED26,
-  pasta "T3 - Tabela Hash e Deduplicação". A pasta só contém o enunciado (`T3- Tabela Hash.pdf`, verificado em
-  06/12/2026 em main, dev e desenvolvimento-t1). Proposta, igual à T1: subpasta `tabela-hash/` (não mistura com o PDF do
-  enunciado), branch `t3-tabela-hash` + PR, workflow `t3-tabela-hash.yml` na raiz. Falta autorização para o push/PR.
+- [x] **I1 — Git do projeto.** Repositório local criado (commit inicial `b93bf83`, branch `main`, sem remoto próprio:
+  a publicação é por subtree). (06/12/2026)
+- [x] **I2 — Repositório do grupo.** O mesmo da T1, https://github.com/mateus-ma/trabalhos-ED26, pasta
+  "T3 - Tabela Hash e Deduplicação/tabela-hash" (subtree), branch `t3-tabela-hash`, workflow na raiz restrito à pasta.
+  PR #2 (`t3-tabela-hash` -> `main`) aberto. O CI falhava no Ubuntu (`pasta_de_projeto` com caminho do Windows);
+  corrigido em 06/12/2026 e aprovado nos 6 jobs (Ubuntu 3.10–3.14, Windows 3.12). Atualizar com `git subtree pull`.
+- [ ] **I3 — Aceite do PR #2** no repositório do grupo (decisão do grupo).
 
 ## Revisão humana
 - [ ] **R1** — Ler o relatório completo; conferir o post-mortem (§10) contra `docs/evidencias/`.

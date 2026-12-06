@@ -116,6 +116,6 @@ test_tipos_de_chave (tests.test_tabelas_contrato.TesteQuadratica.test_tipos_de_c
 test_todas_as_chaves_no_mesmo_endereco (tests.test_tabelas_contrato.TesteQuadratica.test_todas_as_chaves_no_mesmo_endereco) ... ok
 
 ----------------------------------------------------------------------
-Ran 115 tests in 1.463s
+Ran 115 tests in 1.062s
 
 OK
