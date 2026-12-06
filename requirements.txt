@@ -1,0 +1,4 @@
+# Dependências para USAR o projeto.
+# O núcleo (hashing/, aplicacoes/, dados/) usa apenas a biblioteca padrão do Python.
+# matplotlib: figuras dos experimentos (python -m experimentos figuras).
+matplotlib>=3.10

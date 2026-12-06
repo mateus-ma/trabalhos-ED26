@@ -1,0 +1,7 @@
+metodo,lidos,unicos,duplicatas,confere_gabarito,sondagens_por_insercao,redimensionamentos,trocas_de_funcao,tempo_ms
+exterior,25000,20000,5000,True,1.2603,0,0,433.0614
+interior,25000,20000,5000,True,1.0754,0,0,414.4878
+linear,25000,20000,5000,True,1.5856,0,0,2437.9387
+quadratica,25000,20000,5000,True,1.3890,1,0,740.5568
+duplo,25000,20000,5000,True,1.4303,0,0,684.9661
+baldes,25000,20000,5000,True,1.0007,0,0,749.8585
