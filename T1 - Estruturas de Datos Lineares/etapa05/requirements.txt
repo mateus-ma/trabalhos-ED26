@@ -1,0 +1,4 @@
+pytest
+streamlit>=1.37
+
+plotly
