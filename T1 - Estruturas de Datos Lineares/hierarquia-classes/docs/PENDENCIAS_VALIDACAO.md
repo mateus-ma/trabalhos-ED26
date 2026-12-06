@@ -8,7 +8,7 @@ por que uma pendência foi encerrada.
 - Última auditoria: 06/12/2026, na auditoria funcional do editor de figuras (após a revisão editorial do relatório).
 - Situações possíveis: **pendente** · **validada** (conferida e correta) · **resolvida** (havia um problema e ele foi tratado).
 
-Resumo das pendências abertas: A4, A8, B2, B3, B10, C4, C7, D3, D4, D5, D7, D10.
+Resumo das pendências abertas: A4, A8, B10, C4, C7, D3, D4, D5, D7, D10.
 
 ---
 
@@ -30,8 +30,8 @@ Resumo das pendências abertas: A4, A8, B2, B3, B10, C4, C7, D3, D4, D5, D7, D10
 | # | Descrição | Por que verificar | Evidência / arquivo | Situação | Ação para encerrar |
 |---|---|---|---|---|---|
 | B1 | Figuras 1 e 2 do enunciado | O relatório anterior dizia que as imagens não estavam disponíveis | O PDF do enunciado no repositório do grupo (`T1 - Estruturas de Datos Lineares/T1 - Estruturas Lineares.pdf`, pág. 4) **contém** as duas figuras | **Resolvida**: a afirmação foi retirada do relatório; o texto passou a citar as figuras do enunciado | — |
-| B2 | Post-mortem (§10.1): só há o texto de **2 prompts** | O enunciado exige "os prompts chave utilizados"; prompts não podem ser inventados | `docs/gerar_relatorio.py` (§10.1) | **Pendente** | O grupo acrescenta os prompts que de fato usou (inclusive os de cada integrante e os da fase de finalização), com o texto real, e regenera os PDFs |
-| B3 | Conflito: pedido de retirar do relatório o "registro de prompts e uso de IA" × exigência do enunciado | O item 2 de "Resultado a ser Entregue" exige uma seção de post-mortem da IA (prompts, código bruto, code review, refatoração, evidência de testes) | Enunciado, pág. 5; relatório §10 | **Pendente (decisão do usuário)** | Decidir. Situação atual: a §10 foi **mantida**, sem as notas internas (pedidos ao grupo, histórico do Git) |
+| B2 | Post-mortem (§10.1): faltavam os prompts reais (só 2 estavam transcritos, sem acentos) | O enunciado exige "os prompts chave utilizados"; prompts não podem ser inventados | `docs/evidencias/log_de_prompts_01.md` (sessão de 24/11) e `log_de_prompts_02.md` (sessão de 06/12, extraído do registro do Claude Code); `docs/gerar_relatorio.py` lê os dois e transcreve literalmente | **Resolvida** (06/12/2026) | Se outro integrante contribuir com prompts para esta implementação, acrescentar um `log_de_prompts_03.md` e uma linha na §10.1 |
+| B3 | Conflito: pedido de retirar do relatório o "registro de prompts e uso de IA" × exigência do enunciado | O item 2 de "Resultado a ser Entregue" exige uma seção de post-mortem da IA | Enunciado, pág. 5; relatório §10 | **Resolvida** (decisão do usuário em 06/12/2026: manter a §10 e completá-la com os prompts reais) | — |
 | B4 | Código bruto v0 foi **reconstituído** por patch reverso | Transparência da evidência do post-mortem | `docs/evidencias/v0_codigo_bruto_ia/`, `docs/evidencias/diff_v0_para_v1.patch`; relatório §10 | **Resolvida** (declarado no relatório) | — |
 | B5 | Datas das atividades em sala | O relatório anterior dizia 17/11 a **08/12**; o enunciado diz 17/11 a **05/12** | Enunciado, pág. 1 | **Resolvida**: a linha foi retirada do relatório (informação administrativa) | — |
 | B6 | Nome da disciplina | Enunciado: "Tópicos em Ciência de Dados B: Estruturas de Dados e seus Algoritmos"; notebooks: "Estrutura de Dados" | Folha de rosto | **Resolvida** (decisão do grupo: "Top. Ciência de Dados: Estrutura de Dados") | — |
@@ -57,7 +57,7 @@ Resumo das pendências abertas: A4, A8, B2, B3, B10, C4, C7, D3, D4, D5, D7, D10
 | # | Descrição | Por que verificar | Evidência / arquivo | Situação | Ação para encerrar |
 |---|---|---|---|---|---|
 | D1 | Folha de rosto independente, com os dados definitivos (4 integrantes, DRE, link do repositório) | Cada integrante posta a sua no AVA | `docs/folha_rosto.pdf` | **Validada** (inalterada nesta revisão) | — |
-| D2 | Três PDFs consistentes: `folha_rosto.pdf` (1 pág.), `relatorio.pdf` (8 pág.), `relatorio_completo.pdf` (9 pág.) | Texto do relatório idêntico nos dois arquivos, sem folha de rosto duplicada | `docs/*.pdf`, regenerados nesta revisão | **Validada** | Regenerar se B2/B3 mudarem o texto |
+| D2 | Três PDFs consistentes: `folha_rosto.pdf` (1 pág.), `relatorio.pdf` (9 pág.), `relatorio_completo.pdf` (10 pág.) | Texto do relatório idêntico nos dois arquivos, sem folha de rosto duplicada | `docs/*.pdf`, regenerados com a §10.1 completa | **Validada** | Regenerar se o texto mudar |
 | D3 | Integração no repositório do grupo `mateus-ma/trabalhos-ED26`, pasta `T1 - Estruturas de Datos Lineares/` | O enunciado exige o link e o relatório no repositório | Branch `t1-hierarquia-classes` enviado em 06/12/2026: `git subtree add` com o histórico completo em `T1 - Estruturas de Datos Lineares/hierarquia-classes/` (commit `74bd353`) + workflow na raiz. Só acrescenta arquivos; nada do grupo foi alterado | **Pendente (PR)** | Abrir o PR em https://github.com/mateus-ma/trabalhos-ED26/pull/new/t1-hierarquia-classes, revisão do grupo e merge. Atualizações futuras: `git subtree pull --prefix="T1 - Estruturas de Datos Lineares/hierarquia-classes" <este repositório> main` |
 | D4 | Postagem no AVA | Exigência da entrega | — | **Pendente** | Cada integrante posta `folha_rosto.pdf`; apenas um posta `relatorio_completo.pdf` |
 | D5 | Plano B por e-mail | Indisponibilidade do AVA no prazo | milton@matematica.ufrj.br | **Pendente** (só se necessário) | Enviar PDF + link dentro do prazo |

@@ -11,6 +11,7 @@ Uso (na raiz do repositório, com requirements-dev.txt instalado):  python -m do
 import ast
 import os
 import re
+import textwrap
 
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER, TA_RIGHT
@@ -105,6 +106,34 @@ def trecho_v0(arquivo, funcao):
             recuo = len(linhas[0]) - len(linhas[0].lstrip())
             return "\n".join(l[recuo:] for l in linhas)
     raise KeyError(funcao)
+
+
+def prompts_registrados(arquivo):
+    """Prompts de um registro em docs/evidencias (log_de_prompts_*.md), texto literal.
+
+    Cada entrada começa num título ``## ...`` com o número do prompt; o texto é o
+    primeiro bloco cercado (``` ou ~~~~) da entrada. Devolve {número: (título, texto)}.
+    """
+    prompts, atual, cerca, linhas = {}, None, None, []
+    for linha in open(os.path.join(EVID, arquivo), encoding="utf-8").read().splitlines():
+        if cerca:
+            if linha.strip() == cerca:
+                if atual is not None and atual not in prompts:
+                    prompts[atual] = (titulo, "\n".join(linhas))
+                cerca = None
+            else:
+                linhas.append(linha)
+        elif linha.startswith("```") or linha.startswith("~~~~"):
+            cerca, linhas = linha[:4] if linha.startswith("~~~~") else "```", []
+        elif linha.startswith("## "):
+            m = re.search(r"\d+", linha)
+            atual, titulo = (int(m.group()) if m else None), linha[3:].strip()
+    return prompts
+
+
+def literal(texto, largura=100):
+    """Prompt literal para bloco de código, quebrado na largura da página (sem alterar o texto)."""
+    return "\n".join(textwrap.fill(l, largura) if l else "" for l in texto.splitlines())
 
 
 def resumo_execucao(nome):
@@ -428,29 +457,72 @@ def corpo():
           PageBreak()]
 
     # ============================================================ 10. POST-MORTEM
+    s1 = prompts_registrados("log_de_prompts_01.md")
+    s2 = prompts_registrados("log_de_prompts_02.md")
+
+    def s2_hora(n):
+        return s2[n][0].rsplit("—", 1)[-1].strip()
+
+    def s2_celula(n):
+        texto = s2[n][1].strip()
+        if len(texto) > 400:                     # prompt longo: só o título literal
+            titulo = texto.splitlines()[0].lstrip("# ").strip()
+            n = f"{len(texto):,}".replace(",", ".")      # separador de milhar brasileiro
+            return f"<i>[texto colado, {n} caracteres]</i> \"{esc(titulo)}\""
+        texto = re.sub(r"\n\s*\n+", "\n", texto)
+        return "\"" + esc(texto).replace("\n", "<br/>") + "\""
+
     s += [p("10. Post-mortem da IA", H1),
           p("O código inicial foi gerado com apoio de um assistente de IA (Claude, da Anthropic), a partir do prompt "
-            "da seção 10.1, com o enunciado e os dois notebooks do professor anexados. O código bruto apresentado em "
+            "da seção 10.1, com o enunciado e os dois notebooks do professor anexados; a revisão final (relatório, "
+            "interface de terminal do editor e correções) foi feita numa segunda sessão, também listada na seção 10.1. "
+            "O código bruto apresentado em "
             "<font face='Courier'>docs/evidencias/v0_codigo_bruto_ia/</font> foi <b>reconstituído</b> desfazendo, por "
             "<i>patch</i> reverso, exatamente as correções descritas nas seções 10.3 e 10.4, pois o registro original da "
             "geração não foi preservado; o diff completo entre as duas versões está em "
             "<font face='Courier'>docs/evidencias/diff_v0_para_v1.patch</font>. Como evidência de execução são citados "
             "apenas os registros existentes no repositório."),
           p("10.1 Log de iteração e prompts-chave", H2),
-          p("<b>Prompt 1</b> (com anexos: enunciado, ListaEncadeadaSimples_01.ipynb, ListaEncadeadaDupla_01.ipynb):"),
-          codigo("\"No contexto adicionei o .pdf contendo a tarefa detalhada e dois arquivos .ipynb\n"
-                 " contendo uma base de estrutura proposta pelo professor pra representar a Lista\n"
-                 " Encadeada Simples e a Lista Encadeada Dupla. Elas servirao de base pra hierarquia\n"
-                 " desejada na Tarefa. Quero um repositorio contendo as estruturas requisitadas e os\n"
-                 " testes a serem executados. Fique atento ao 'Resultado a ser Entregue', certifique\n"
-                 " que todos os pontos foram atendidos. E ao final de tudo um resumo de tudo que foi\n"
-                 " feito apontando dificuldades, inconsistencias e possiveis melhorias.\""),
-          p("<b>Prompt 2</b> (retomada após interrupção da sessão): <i>\"você pode continuar de onde parou?\"</i>. "
+          p("Os prompts abaixo são transcritos <b>literalmente</b> dos registros das duas sessões de trabalho com o "
+            "assistente (<font face='Courier'>docs/evidencias/log_de_prompts_01.md</font> e "
+            "<font face='Courier'>log_de_prompts_02.md</font>), que também trazem o texto integral dos prompts longos e "
+            "os pedidos apenas operacionais."),
+          p("<b>Sessão 1 - geração do código (24/11/2026).</b> <b>Prompt 1</b> (com anexos: enunciado, "
+            "ListaEncadeadaSimples_01.ipynb, ListaEncadeadaDupla_01.ipynb):"),
+          codigo(literal(s1[1][1])),
+          p(f"<b>Prompt 2</b> (retomada após interrupção da sessão): <i>\"{esc(s1[2][1])}\"</i>. "
             "Nesse ponto o ambiente de execução havia sido reiniciado, e o projeto foi reconstruído a partir do código "
-            "já produzido, com as correções incorporadas e a suíte reexecutada."),
+            "já produzido, com as correções incorporadas e a suíte reexecutada. Os prompts 3 e 4 dessa sessão "
+            f"(<i>\"{esc(s1[3][1])}\"</i> e o pedido de gravar o projeto no computador) e o prompt 5, de 06/12/2026, "
+            "sobre continuar o trabalho no editor, foram apenas operacionais."),
           p("O desenvolvimento seguiu as fases: (1) classe abstrata e listas; (2) filas; (3) lista invertida; "
             "(4) geometria, figuras e editor; (5) bandejão; (6) testes de contrato; (7) correções guiadas pelos testes; "
-            "(8) relatório. Os fragmentos brutos a seguir são os trechos que precisaram de correção."),
+            "(8) relatório. Os fragmentos brutos da seção 10.2 são os trechos que precisaram de correção."),
+          p("<b>Sessão 2 - revisão e finalização (06/12/2026)</b>, com o Claude Code (extensão do VS Code, modelo "
+            "<font face='Courier'>claude-opus-5-5</font>), trabalhando diretamente no repositório. Prompts curtos "
+            "aparecem na íntegra; dos prompts longos, preparados à parte e colados, aparece o título literal:"),
+          tabela([["Nº", "Hora", "Prompt", "Resultado"]] + [
+              [str(n), s2_hora(n), s2_celula(n), resultado] for n, resultado in [
+                  (1, "Auditoria inicial, sem alterações: suíte executada, pendências da entrega e divergências entre "
+                      "o checklist e o código."),
+                  (2, "Folha de rosto gerada a partir do modelo anexado (PDF)."),
+                  (4, "Dados definitivos da folha de rosto, relatório e folha de rosto em PDFs separados, ambiente "
+                      "reproduzível e revisão da documentação."),
+                  (5, "Imagem da trajetória do sweep (Figura 2), gerada por "
+                      "<font face='Courier'>docs/gerar_figuras.py</font>."),
+                  (6, "Imagem do quadrado antes e depois do sweep (Figura 3), com o polígono calculado pela classe "
+                      "<font face='Courier'>Figura</font>."),
+                  (7, "Novo exemplo de sweep no relatório e explicação do conceito (seção 5)."),
+                  (8, "Reestruturação acadêmica do relatório (seções 1 a 10)."),
+                  (9, "Diagnóstico: editor completo como biblioteca, porém sem interface de uso; dois defeitos "
+                      "encontrados (perda das figuras originais numa concatenação inválida; desenho na tela "
+                      "inutilizado depois de salvar em arquivo)."),
+                  (10, "Correção dos dois defeitos, interface de terminal "
+                       "(<font face='Courier'>aplicacoes/terminal_figuras.py</font>) e 15 testes novos."),
+              ]] + [["11-17", "", "Pedidos operacionais (versionamento, integração ao repositório do grupo e "
+                     "registro dos prompts).", "Texto integral no registro."]],
+              [1.0, 1.1, 8.0, 6.9]),
+          Spacer(1, 4),
           p("10.2 Código bruto devolvido pela IA (antes de qualquer modificação)", H2),
           p("<b>Fragmento A</b> - <font face='Courier'>ListaEncadeada._prepara_outra</font> (decide se os nós da outra lista "
             "podem ser movidos):"),
