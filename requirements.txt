@@ -1,4 +1,5 @@
+# Dependências para USAR o projeto.
 # O núcleo (estruturas/ e aplicacoes/) usa apenas a biblioteca padrão do Python.
-# Opcionais:
-matplotlib   # EditorDeFiguras.desenha() e docs/gerar_figuras.py
-reportlab    # docs/gerar_relatorio.py (gera o PDF do relatório)
+# matplotlib: EditorDeFiguras.desenha(), docs/gerar_figuras.py e o teste
+#             test_desenha_com_matplotlib (sem ele esse teste é pulado).
+matplotlib>=3.10
