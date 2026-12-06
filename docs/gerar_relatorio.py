@@ -1,34 +1,50 @@
-"""Gera docs/relatorio.pdf (folha de rosto + análise crítica + post-mortem de IA).
+"""Gera os três PDFs da entrega a partir do mesmo conteúdo:
 
-Uso (na raiz do repositório):  python -m docs.gerar_relatorio
+  docs/folha_rosto.pdf         só a folha de rosto (cada integrante posta a sua no AVA)
+  docs/relatorio.pdf           só o relatório (análise crítica + post-mortem de IA), sem folha de rosto
+  docs/relatorio_completo.pdf  folha de rosto seguida do relatório (conferência / entrega conjunta)
 
->>> ANTES DE ENTREGAR: preencha INTEGRANTES e LINK_REPOSITORIO abaixo. <<<
+O relatório é numerado a partir de 1 nos dois arquivos que o contêm; a folha de rosto não é numerada.
+
+Uso (na raiz do repositório, com requirements-dev.txt instalado):  python -m docs.gerar_relatorio
 """
 import ast
 import os
 import re
 
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_CENTER
+from reportlab.lib.enums import TA_CENTER, TA_RIGHT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import cm
-from reportlab.platypus import (Image, PageBreak, Paragraph, Preformatted,
+from reportlab.platypus import (Image, KeepTogether, PageBreak, Paragraph, Preformatted,
                                 SimpleDocTemplate, Spacer, Table, TableStyle)
 
-# ---------------------------------------------------------------- A PREENCHER
+# ------------------------------------------------- DADOS DA FOLHA DE ROSTO
+UNIVERSIDADE = "Universidade Federal do Rio de Janeiro"
+DISCIPLINA = "Top. Ciência de Dados: Estrutura de Dados"
+SEMESTRE = "2026.2"
+PROFESSOR = "Milton R. Ramirez"
+AVALIACAO = "Tarefa 05"
+TITULO = "Hierarquia de Classes de Estruturas de Dados Lineares"
+CIDADE = "Rio de Janeiro"
+ANO = "2026"
 INTEGRANTES = [            # (nome completo, DRE)
-    ("[NOME COMPLETO DO INTEGRANTE 1]", "[DRE]"),
-    ("[NOME COMPLETO DO INTEGRANTE 2]", "[DRE]"),
+    ("Gabriel de Souza Machado González", "120066108"),
+    ("Mateus Fernandes Santos", "123224894"),
+    ("Ramon Silva Ramirez", "111205591"),
+    ("Zico Costa", "124011595"),
 ]
-LINK_REPOSITORIO = "[https://github.com/USUARIO/REPOSITORIO]"
+LINK_REPOSITORIO = "https://github.com/mateus-ma/trabalhos-ED26"
 # -----------------------------------------------------------------------------
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EVID = os.path.join(RAIZ, "docs", "evidencias")
 V0 = os.path.join(EVID, "v0_codigo_bruto_ia")
 FIGS = os.path.join(RAIZ, "docs", "figuras")
-SAIDA = os.path.join(RAIZ, "docs", "relatorio.pdf")
+SAIDA_ROSTO = os.path.join(RAIZ, "docs", "folha_rosto.pdf")
+SAIDA_RELATORIO = os.path.join(RAIZ, "docs", "relatorio.pdf")
+SAIDA_COMPLETO = os.path.join(RAIZ, "docs", "relatorio_completo.pdf")
 
 ss = getSampleStyleSheet()
 H1 = ParagraphStyle("H1", parent=ss["Heading1"], fontSize=15, spaceBefore=14, spaceAfter=6)
@@ -39,6 +55,20 @@ CEL = ParagraphStyle("CEL", parent=P, fontSize=8.2, leading=10.2, spaceAfter=0)
 CODE = ParagraphStyle("CODE", fontName="Courier", fontSize=7.4, leading=9.2,
                       backColor=colors.HexColor("#f3f3f3"), borderPadding=4, spaceAfter=8)
 CAPA_T = ParagraphStyle("CAPA_T", parent=ss["Title"], fontSize=19, leading=24)
+# Folha de rosto (modelo: serifada, centralizada, tabela sem grade)
+CAPA_UNI = ParagraphStyle("CAPA_UNI", fontName="Times-Bold", fontSize=13, leading=17, alignment=TA_CENTER,
+                          spaceAfter=8)
+CAPA_DISC = ParagraphStyle("CAPA_DISC", fontName="Times-Roman", fontSize=12, leading=16, alignment=TA_CENTER,
+                           spaceAfter=4)
+CAPA_PROF = ParagraphStyle("CAPA_PROF", fontName="Times-Roman", fontSize=10.5, leading=14, alignment=TA_CENTER)
+CAPA_AVAL = ParagraphStyle("CAPA_AVAL", fontName="Times-Bold", fontSize=18, leading=24, alignment=TA_CENTER,
+                           spaceAfter=6)
+CAPA_TEMA = ParagraphStyle("CAPA_TEMA", fontName="Times-Bold", fontSize=16, leading=21, alignment=TA_CENTER)
+CAPA_SEC = ParagraphStyle("CAPA_SEC", fontName="Times-Bold", fontSize=12, leading=16, alignment=TA_CENTER,
+                          spaceAfter=10)
+CAPA_CEL = ParagraphStyle("CAPA_CEL", fontName="Times-Roman", fontSize=11, leading=14)
+CAPA_CEL_D = ParagraphStyle("CAPA_CEL_D", parent=CAPA_CEL, alignment=TA_RIGHT)
+CAPA_REPO = ParagraphStyle("CAPA_REPO", fontName="Times-Roman", fontSize=10.5, leading=14, alignment=TA_CENTER)
 
 
 def p(texto, estilo=P):
@@ -84,34 +114,55 @@ def resumo_execucao(nome):
     return int(ran), fails, ("FAILED" in txt)
 
 
-def pagina(canvas, doc):
+def rodape_relatorio(paginas_antes):
+    """Rodapé do relatório; ``paginas_antes`` desconta a folha de rosto na numeração."""
+    def desenha(canvas, doc):
+        canvas.saveState()
+        canvas.setFont("Helvetica", 8)
+        canvas.drawString(2 * cm, 1.2 * cm, "MAE014 - Tarefa 05 - Relatório de Análise Crítica")
+        canvas.drawRightString(A4[0] - 2 * cm, 1.2 * cm, f"pág. {doc.page - paginas_antes}")
+        canvas.restoreState()
+    return desenha
+
+
+def rodape_capa(canvas, doc):
     canvas.saveState()
-    canvas.setFont("Helvetica", 8)
-    canvas.drawString(2 * cm, 1.2 * cm, "MAE014 - Tarefa 05 - Relatorio de Analise Critica")
-    canvas.drawRightString(A4[0] - 2 * cm, 1.2 * cm, f"pag. {doc.page}")
+    canvas.setFont("Times-Roman", 12)
+    canvas.drawCentredString(A4[0] / 2, 3.0 * cm, CIDADE)
+    canvas.drawCentredString(A4[0] / 2, 2.4 * cm, ANO)
     canvas.restoreState()
 
 
-def main():
+def folha_de_rosto():
+    """Flowables da folha de rosto (uma página, sem numeração)."""
+    linhas_int = [[p("<b>Nome completo</b>", CAPA_CEL), p("<b>DRE</b>", CAPA_CEL_D)]] + \
+                 [[p(esc(n), CAPA_CEL), p(esc(d), CAPA_CEL_D)] for n, d in INTEGRANTES]
+    t_int = Table(linhas_int, colWidths=[11 * cm, 4 * cm])
+    t_int.setStyle(TableStyle([
+        ("LINEBELOW", (0, 0), (-1, 0), 0.6, colors.HexColor("#999999")),
+        ("BOTTOMPADDING", (0, 0), (-1, 0), 6),
+        ("TOPPADDING", (0, 1), (-1, -1), 6), ("BOTTOMPADDING", (0, 1), (-1, -1), 4),
+        ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+    ]))
+    return [Spacer(1, 0.6 * cm),
+            p(esc(UNIVERSIDADE.upper()), CAPA_UNI),
+            p(esc(f"{DISCIPLINA} — {SEMESTRE}"), CAPA_DISC),
+            p(esc(f"Professor: {PROFESSOR}"), CAPA_PROF),
+            Spacer(1, 4.2 * cm),
+            p(esc(AVALIACAO.upper()), CAPA_AVAL),
+            p(esc(TITULO), CAPA_TEMA),
+            Spacer(1, 3.0 * cm),
+            p("Integrantes", CAPA_SEC),
+            t_int,
+            Spacer(1, 1.2 * cm),
+            p("<b>Repositório:</b> " + esc(LINK_REPOSITORIO), CAPA_REPO)]
+
+
+def corpo():
+    """Flowables do relatório (seções 1 a 9), sem folha de rosto."""
     n_v1, _, _ = resumo_execucao("execucao_02_suite_final_v1.txt")
     n_v0, falhas_v0, _ = resumo_execucao("execucao_01_suite_atual_contra_codigo_bruto_v0.txt")
     s = []
-
-    # ============================================================ FOLHA DE ROSTO
-    s += [Spacer(1, 2.2 * cm),
-          p("UFRJ - Universidade Federal do Rio de Janeiro<br/>DMA/IM - Departamento de Matemática Aplicada", PC),
-          Spacer(1, 0.6 * cm),
-          p("MAE014 - Tópicos em Ciência de Dados B:<br/>Estruturas de Dados e seus Algoritmos", PC),
-          Spacer(1, 1.2 * cm),
-          p("Tarefa 05 - Hierarquia de Classes de Estruturas de Dados Lineares", CAPA_T),
-          p("Relatório de Análise Crítica com Post-Mortem de IA", PC),
-          Spacer(1, 1.4 * cm),
-          p("<b>Integrantes do grupo</b>", PC)]
-    s.append(tabela([["Nome completo", "DRE"]] + [[n, d] for n, d in INTEGRANTES], [11.5, 4.5]))
-    s += [Spacer(1, 0.8 * cm),
-          p("<b>Repositório do projeto:</b><br/>" + esc(LINK_REPOSITORIO), PC),
-          Spacer(1, 0.6 * cm),
-          p("Prof. Milton R. Ramirez", PC), PageBreak()]
 
     # ============================================================ 1. INTRODUÇÃO
     s += [p("1. Visão geral e organização dos módulos", H1),
@@ -218,17 +269,43 @@ def main():
             "centro dado) aceitam um vértice, uma subsequência consecutiva (i..j) ou a figura toda; há também "
             "<font face='Courier'>altera_vertice</font>. <i>Concatenação</i> apaga a aresta (i, i+1) de uma figura e a aresta (j, j+1) "
             "da outra e liga as extremidades (inverte o sentido da segunda se as orientações diferirem): dois quadrados "
-            "unitários lado a lado geram o retângulo de 8 vértices, perímetro 8 e área 3. <i>Sweep</i> desliza uma aresta ao "
-            "longo de uma trajetória [t0, t1, ..., tk]: cada extremidade da aresta percorre o caminho (deslocamentos "
-            "t<sub>m</sub> - t0) e vértices colineares gerados pelo próprio sweep são descartados (opção "
-            "<font face='Courier'>simplificar</font>)."),
+            "unitários lado a lado geram o retângulo de 8 vértices, perímetro 8 e área 3. O <i>sweep</i> é descrito a seguir."),
           Table([[Image(os.path.join(FIGS, "concat_antes.png"), 5.6 * cm, 4.2 * cm),
-                  Image(os.path.join(FIGS, "concat_depois.png"), 5.6 * cm, 4.2 * cm),
-                  Image(os.path.join(FIGS, "sweep_antes.png"), 5.6 * cm, 4.2 * cm),
-                  Image(os.path.join(FIGS, "sweep_depois.png"), 5.6 * cm, 4.2 * cm)]],
-                colWidths=[4.3 * cm] * 4),
-          p("Concatenação (antes/depois) e sweep do lado direito por [(0,0),(2,0),(3,2)] (antes/depois), gerados por "
-            "<font face='Courier'>docs/gerar_figuras.py</font>.", CEL),
+                  Image(os.path.join(FIGS, "concat_depois.png"), 5.6 * cm, 4.2 * cm)]],
+                colWidths=[6.0 * cm] * 2),
+          p("Concatenação (antes/depois), gerada por <font face='Courier'>docs/gerar_figuras.py</font>.", PC),
+          Spacer(1, 4),
+          p("<b>Sweep (deslizamento de um lado): conceito.</b> A aresta (i, i+1) funciona como uma régua rígida arrastada "
+            "pelo plano <b>sem girar</b>, seguindo uma trajetória [t0, t1, ..., tk]. No passo m a régua está transladada pelo "
+            "deslocamento <b>acumulado</b> d<sub>m</sub> = t<sub>m</sub> - t0; como só há translação, ela mantém comprimento e "
+            "direção em todas as posições. A figura passa a incluir a região que a régua varre: a extremidade "
+            "p<sub>a</sub> = v<sub>i</sub> percorre o caminho p<sub>a</sub> + d<sub>1</sub>, ..., p<sub>a</sub> + d<sub>k</sub> "
+            "(\"ida\") e a extremidade p<sub>b</sub> = v<sub>i+1</sub> percorre o mesmo caminho deslocado, inserido em ordem "
+            "inversa (\"volta\") para fechar o contorno. Na lista circular dupla isso significa trocar a aresta original por "
+            "2k vértices novos entre v<sub>i</sub> e v<sub>i+1</sub>: a figura \"estica\" acompanhando a trajetória, e o lado "
+            "final é uma cópia transladada do original. Vértices novos colineares com os vizinhos (por exemplo, uma trajetória "
+            "reta subdividida em vários pontos) são descartados pela opção <font face='Courier'>simplificar</font>."),
+          p("<b>Exemplo.</b> O lado direito do quadrado unitário, (1,0)-(1,1), desliza pela trajetória "
+            "[(0,0), (1,1), (2,-1), (3,2), (4,3), (5,1)]. Em toda etapa ΔX = +1, enquanto ΔY muda de sinal (+1, -2, +3, +1, -2). "
+            "O resultado tem 4 + 2·5 = 14 vértices (nenhum colinear a descartar, pois a direção muda a cada etapa). Cada etapa "
+            "acrescenta a área do paralelogramo varrido, |lado × Δ| = |(0,1) × (1, ΔY)| = 1: só a componente do deslocamento "
+            "<b>perpendicular</b> ao lado (aqui ΔX) gera área; ΔY apenas inclina o trecho. Por isso a área final é "
+            "1 + 5·1 = 6, o mesmo valor calculado pela implementação. Como X cresce estritamente, posições sucessivas do lado "
+            "nunca se sobrepõem e o contorno não se cruza. Uma trajetória que fizesse o lado voltar sobre a região já varrida, "
+            "ou varrer para dentro da própria figura, criaria auto-interseção: o sweep é rejeitado com "
+            "<font face='Courier'>FiguraInvalidaError</font> e a figura fica intacta."),
+          KeepTogether([
+              Image(os.path.join(EVID, "exemplo_sweep_alternativo.png"), 10.0 * cm, 10.0 * 0.7333 * cm),
+              p("Trajetória do exemplo: pontos P0 a P5 (coordenadas = deslocamento acumulado, pois P0 = (0,0)) e "
+                "deslocamento (ΔX, ΔY) de cada etapa.", PC)]),
+          Spacer(1, 4),
+          KeepTogether([
+              Image(os.path.join(EVID, "exemplo_sweep_alternativo_quadrado.png"), 17.0 * cm, 17.0 * 0.432 * cm),
+              p("Quadrado antes e depois de <font face='Courier'>desliza_lado(1, trajetória)</font>: o lado direito aparece "
+                "em cada posição P0 a P5; o polígono resultante foi calculado pela própria classe "
+                "<font face='Courier'>Figura</font>. Imagens geradas por <font face='Courier'>docs/gerar_figuras.py</font>. "
+                "Exemplo complementar: a Figura 2 do enunciado não estava disponível, e a interpretação do sweep continua "
+                "pendente de validação pelo grupo (§6).", PC)]),
           Spacer(1, 4),
           p("<b>Complexidade.</b> Perímetro, área e desenho: O(n). Cada edição reconstrói a lista e revalida: "
             "O(n<super>2</super>) por causa do teste de auto-interseção (custo dominante; ver melhorias). Concatenação e "
@@ -261,14 +338,14 @@ def main():
           p("<b>No enunciado e no material fornecido</b>", H2),
           tabela([
               ["Ponto", "Observação / decisão"],
-              ["Figuras 1 e 2 do enunciado", "O arquivo \"PDF\" recebido continha apenas o texto (as imagens não estavam disponíveis). A concatenação é descrita com exemplo (dois quadrados -> retângulo de 8 vértices) e foi reproduzida; o <b>sweep foi interpretado</b> a partir do texto (\"deslocar o lado criando os vértices necessários para acompanhar a trajetória\"). Convém conferir com as figuras originais."],
+              ["Figuras 1 e 2 do enunciado", "O arquivo \"PDF\" recebido continha apenas o texto (as imagens não estavam disponíveis). A concatenação é descrita com exemplo (dois quadrados -> retângulo de 8 vértices) e foi reproduzida; o <b>sweep foi interpretado</b> a partir do texto (\"deslocar o lado criando os vértices necessários para acompanhar a trajetória\"). <b>Pendente:</b> a interpretação ainda será validada pelo grupo com as figuras originais."],
               ["Notebook da lista dupla", "A célula de código termina dentro de uma docstring aberta (SyntaxError ao compilar). Há teste que documenta isso."],
               ["Notebook da lista simples", "(a) <i>insereNaPosicao</i> é 1-based, ignora em silêncio posição inexistente e não atualiza <i>fim</i> ao inserir logo após o último nó, o que faz o dado seguinte ser perdido; (b) <i>deletaDoInicio</i> falha com AttributeError em lista vazia e deixa <i>fim</i> pendente; (c) <i>consulta</i> assume <i>dado.chave</i> mesmo para inteiros; (d) vários métodos são só esqueleto; (e) a dúvida sobre \"del\" para liberar o nó é respondida em §7: em Python basta desligar as referências (feito por <i>_isola</i>)."],
               ["Ambiguidades \"exceção ou ...\"", "Resolvidas com <i>se_ausente=</i> (nenhuma escolha única é imposta)."],
               ["Cópia x referência em consultas", "Escolhida a referência (mais barata; o chamador pode copiar)."],
-              ["Prazo de entrega", "O enunciado não informa o prazo; consta apenas que as avaliações em sala ocorrem de 17/11 a 08/12/2026."],
-              ["Nome da disciplina", "O enunciado diz \"Tópicos em Ciência de Dados B\"; os notebooks dizem \"Estrutura de Dados\" (mesmo código MAE014)."],
-              ["\"GitHub Classroom / GitLab CI\"", "Foi incluído um workflow de testes do GitHub Actions (.github/workflows/testes.yml); não foi executado remotamente."],
+              ["Prazo de entrega", "O enunciado não informa o prazo (consta apenas que as avaliações em sala ocorrem de 17/11 a 08/12/2026). Prazo confirmado pelo grupo: 06/12/2026, 23h59."],
+              ["Nome da disciplina", "O enunciado diz \"Tópicos em Ciência de Dados B\"; os notebooks dizem \"Estrutura de Dados\" (mesmo código MAE014). Na folha de rosto foi usado o nome definido pelo grupo: \"Top. Ciência de Dados: Estrutura de Dados\"."],
+              ["\"GitHub Classroom / GitLab CI\"", "Foi incluído um workflow do GitHub Actions (.github/workflows/testes.yml): instala requirements-dev.txt, roda a suíte em Python 3.10 a 3.14 (Ubuntu) e 3.12 (Windows), falha se algum teste for pulado e gera os PDFs. <b>Ainda não foi executado no GitHub</b> no momento desta versão do relatório."],
           ], [4.2, 12.8]),
           p("<b>Observações de projeto (não são defeitos corrigidos)</b>", H2),
           p("<b>1)</b> <font face='Courier'>x in estrutura</font> testa a <i>chave</i> (não o item), o que surpreende quem espera a "
@@ -285,7 +362,9 @@ def main():
 
     # ============================================================ 7. TESTES
     s += [p("7. Testes", H1),
-          p(f"A suíte tem <b>{n_v1} testes</b> (<font face='Courier'>unittest</font>, sem dependências externas). O mesmo "
+          p(f"A suíte tem <b>{n_v1} testes</b> (<font face='Courier'>unittest</font>). Só um deles depende de biblioteca externa: "
+            "<i>test_desenha_com_matplotlib</i> exige o matplotlib e é <b>pulado</b> se ele não estiver instalado; com "
+            "<font face='Courier'>requirements-dev.txt</font> instalado nenhum teste é pulado. O mesmo "
             "<i>contrato</i> de 41 testes (205 execuções) roda para as cinco classes concretas (simples, dupla, circular, fila, deque) e "
             "verifica, depois de cada operação, invariantes de ponteiros (início/fim, encadeamento reverso, anel circular). Um "
             "teste de modelo aleatório (1500 operações, semente fixa) compara cada classe com uma <font face='Courier'>list</font> do "
@@ -293,7 +372,10 @@ def main():
             "(lista vazia, único elemento, posição 0 e n) e um teste com 50 mil nós (sem recursão). Também há testes que "
             "<b>executam o código original do professor</b> e demonstram seus defeitos (§6)."),
           p("Resultado: <font face='Courier'>python -m unittest discover -s tests -t .</font> -> "
-            f"<b>{n_v1} testes, 0 falhas</b> (log completo em <font face='Courier'>docs/evidencias/execucao_02_suite_final_v1.txt</font>).")]
+            f"<b>{n_v1} testes, 0 falhas</b> (log completo em <font face='Courier'>docs/evidencias/execucao_02_suite_final_v1.txt</font>). "
+            "A suíte completa (com matplotlib e reportlab, 0 testes pulados) foi executada com sucesso em CPython 3.10, 3.11, "
+            "3.12, 3.13 e 3.14 no Windows 11 (log em <font face='Courier'>docs/evidencias/execucao_03_versoes_python.txt</font>). "
+            "Versão-base recomendada: Python 3.12 (<font face='Courier'>.python-version</font>).")]
 
     # ============================================================ 8. CONCLUSÃO
     s += [p("8. Conclusão", H1),
@@ -319,6 +401,11 @@ def main():
             "execuções intermediárias daquela fase também foram perdidos; por isso a §9.3 os descreve em texto e só cita como "
             "evidência de execução os logs que existem no repositório. <b>O grupo deve revisar este texto, acrescentar os prompts "
             "que de fato usou e assumir a autoria das decisões de projeto</b> (exigência do enunciado)."),
+          p("<b>Rastreabilidade no Git.</b> O desenvolvimento descrito aqui ocorreu fora de controle de versão; o repositório "
+            "começa com um único commit (<font face='Courier'>ad57d70</font>) contendo o projeto já refatorado (60 arquivos). Esse "
+            "histórico não foi reescrito; as alterações posteriores (folha de rosto, PDFs separados, dependências, CI e "
+            "documentação) são registradas em commits incrementais a partir deste ponto. A evolução v0 -> v1 é documentada pelo "
+            "snapshot e pelo diff em <font face='Courier'>docs/evidencias/</font>, não pelo histórico do Git."),
           p("9.1 Log de iteração e prompts-chave", H2),
           p("<b>Prompt 1</b> (com anexos: enunciado, ListaEncadeadaSimples_01.ipynb, ListaEncadeadaDupla_01.ipynb):"),
           codigo("\"No contexto adicionei o .pdf contendo a tarefa detalhada e dois arquivos .ipynb\n"
@@ -331,6 +418,10 @@ def main():
           p("<b>Prompt 2</b> (retomada após interrupção da sessão): <i>\"você pode continuar de onde parou?\"</i>. "
             "Nesse ponto o ambiente de execução havia sido reiniciado e o repositório foi reconstruído a partir do código "
             "já produzido, com as correções incorporadas e a suíte reexecutada."),
+          p("<b>A complementar pelo grupo:</b> estes são os únicos prompts cujo texto está disponível. Os prompts das demais "
+            "interações (incluindo a fase de finalização: auditoria, folha de rosto, separação dos PDFs, dependências e CI) "
+            "e os de cada integrante devem ser acrescentados aqui pelo grupo, com o texto efetivamente usado. Nenhum prompt "
+            "foi reconstruído ou inventado para esta seção."),
           p("Desenvolvimento em fases: (1) classe abstrata e listas; (2) filas; (3) lista invertida; (4) geometria/figuras/editor; "
             "(5) bandejão; (6) testes de contrato; (7) correções guiadas pelos testes; (8) relatório. Os fragmentos brutos abaixo "
             "são os trechos que depois precisaram de correção."),
@@ -382,12 +473,26 @@ def main():
             "<font face='Courier'>python -m unittest tests.test_contrato_listas tests.test_bandejao tests.test_figuras "
             "tests.test_lista_invertida</font>.")]
 
-    doc = SimpleDocTemplate(SAIDA, pagesize=A4, leftMargin=2 * cm, rightMargin=2 * cm,
-                            topMargin=1.8 * cm, bottomMargin=2 * cm,
-                            title="MAE014 - Tarefa 05 - Relatório de Análise Crítica",
+    return s
+
+
+def gera(saida, flowables, titulo, primeira, demais):
+    doc = SimpleDocTemplate(saida, pagesize=A4, leftMargin=2 * cm, rightMargin=2 * cm,
+                            topMargin=1.8 * cm, bottomMargin=2 * cm, title=titulo,
                             author=", ".join(n for n, _ in INTEGRANTES))
-    doc.build(s, onFirstPage=lambda c, d: None, onLaterPages=pagina)
-    print("gerado:", SAIDA)
+    doc.build(flowables, onFirstPage=primeira, onLaterPages=demais)
+    print("gerado:", saida)
+
+
+def main():
+    # Cada PDF recebe flowables novos (um flowable do reportlab não deve ser reaproveitado entre documentos).
+    gera(SAIDA_ROSTO, folha_de_rosto(), f"MAE014 - {AVALIACAO} - Folha de rosto",
+         rodape_capa, rodape_capa)
+    gera(SAIDA_RELATORIO, corpo(), f"MAE014 - {AVALIACAO} - Relatório de Análise Crítica",
+         rodape_relatorio(0), rodape_relatorio(0))
+    gera(SAIDA_COMPLETO, folha_de_rosto() + [PageBreak()] + corpo(),
+         f"MAE014 - {AVALIACAO} - Relatório completo (folha de rosto + relatório)",
+         rodape_capa, rodape_relatorio(1))
 
 
 if __name__ == "__main__":
