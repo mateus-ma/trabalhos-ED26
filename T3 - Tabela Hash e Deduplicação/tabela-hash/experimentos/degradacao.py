@@ -3,7 +3,7 @@
 Encadeamento exterior, DREs inseridos em blocos. Três cenários:
 
 * ``boa``: função universal;
-* ``ruim``: extração dos 3 primeiros dígitos do DRE ("1" + ano de ingresso):
+* ``ruim``: extração dos 3 primeiros dígitos do DRE ("9" + ano de ingresso):
   só ~10 endereços possíveis, as listas crescem e a inserção vira O(n),
   como numa lista encadeada;
 * ``ruim + política``: a mesma função ruim, com ``PoliticaRehash(custo_max)``.

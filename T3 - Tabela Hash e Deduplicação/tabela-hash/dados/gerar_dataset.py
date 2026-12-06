@@ -3,7 +3,9 @@
 Uso (na raiz do repositório):  python -m dados.gerar_dataset [--unicos N] [--semente S]
 
 Todos os nomes e DREs são fictícios, sorteados com semente fixa (o arquivo é
-sempre o mesmo). Colunas: ``dre, nome, curso, ano_ingresso, cr``.
+sempre o mesmo). Os DREs começam com 9 ("9" + ano + 6 dígitos), formato que
+não existe nos DREs reais, que começam com 1: nenhum coincide com o de um aluno de verdade.
+Nomes e sobrenomes dos integrantes do grupo não estão nas listas de sorteio. Colunas: ``dre, nome, curso, ano_ingresso, cr``.
 
 Duplicatas inseridas (cerca de 20% das linhas, embaralhadas):
 * **exatas**: cópia idêntica de um registro;
@@ -26,15 +28,15 @@ GABARITO_PADRAO = os.path.join(RAIZ, "dados", "alunos_gabarito.json")
 CABECALHO = ["dre", "nome", "curso", "ano_ingresso", "cr"]
 
 PRENOMES = ["Ana", "Bruno", "Carla", "Daniel", "Eduarda", "Felipe", "Gabriela", "Heitor", "Isabela",
-            "João", "Larissa", "Lucas", "Mariana", "Mateus", "Natália", "Otávio", "Paula", "Rafael",
+            "João", "Larissa", "Lucas", "Mariana", "Murilo", "Natália", "Otávio", "Paula", "Rafael",
             "Sofia", "Thiago", "Valentina", "Vinícius", "Yasmin", "Arthur", "Beatriz", "Caio",
             "Débora", "Enzo", "Fernanda", "Gustavo", "Helena", "Igor", "Júlia", "Leonardo", "Lívia",
             "Miguel", "Nicole", "Pedro", "Renata", "Samuel"]
-SOBRENOMES = ["Silva", "Santos", "Oliveira", "Souza", "Rodrigues", "Ferreira", "Alves", "Pereira",
-              "Lima", "Gomes", "Costa", "Ribeiro", "Martins", "Carvalho", "Almeida", "Lopes",
-              "Soares", "Fernandes", "Vieira", "Barbosa", "Rocha", "Dias", "Nascimento", "Andrade",
-              "Moreira", "Nunes", "Marques", "Machado", "Mendes", "Freitas", "Cardoso", "Ramos",
-              "Gonçalves", "Santana", "Teixeira", "Moura", "Correia", "Pinto", "Araújo", "Monteiro"]
+SOBRENOMES = ["Barros", "Campos", "Oliveira", "Duarte", "Rodrigues", "Ferreira", "Alves", "Pereira",
+              "Lima", "Gomes", "Farias", "Ribeiro", "Martins", "Carvalho", "Almeida", "Lopes",
+              "Soares", "Medeiros", "Vieira", "Barbosa", "Rocha", "Dias", "Nascimento", "Andrade",
+              "Moreira", "Nunes", "Marques", "Pacheco", "Mendes", "Freitas", "Cardoso", "Ramos",
+              "Quintela", "Santana", "Teixeira", "Moura", "Correia", "Pinto", "Araújo", "Monteiro"]
 CURSOS = ["Matemática Aplicada", "Ciência da Computação", "Estatística", "Ciências Atuariais",
           "Engenharia de Computação", "Física", "Química", "Engenharia Elétrica",
           "Ciência de Dados", "Matemática"]
@@ -43,7 +45,7 @@ CURSOS = ["Matemática Aplicada", "Ciência da Computação", "Estatística", "C
 def _registro(rng: random.Random, dres_usados: set) -> List[str]:
     ano = rng.randint(2016, 2025)
     while True:
-        dre = int(f"1{ano % 100:02d}{rng.randrange(10 ** 6):06d}")
+        dre = int(f"9{ano % 100:02d}{rng.randrange(10 ** 6):06d}")
         if dre not in dres_usados:
             dres_usados.add(dre)
             break

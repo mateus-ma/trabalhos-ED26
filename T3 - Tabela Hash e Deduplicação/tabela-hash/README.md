@@ -48,10 +48,10 @@ from hashing import cria_tabela, por_nome, PoliticaRehash
 
 t = cria_tabela("exterior", capacidade=1000, funcao=por_nome("universal", semente=1),
                 politica=PoliticaRehash(custo_max=8))
-t.insere(123224894, "Mateus")
-t.insere(123224894, "outro", se_existir="ignora")   # False: duplicata = colisão com chave igual
-t.busca(123224894)        # "Mateus"
-t.remove(123224894)
+t.insere(925000002, "Bruno")
+t.insere(925000002, "outro", se_existir="ignora")   # False: duplicata = colisão com chave igual
+t.busca(925000002)        # "Bruno"
+t.remove(925000002)
 ```
 
 | Item | Opções |

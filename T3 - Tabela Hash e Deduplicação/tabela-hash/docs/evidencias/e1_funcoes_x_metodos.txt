@@ -4,45 +4,45 @@ Python 3.12.10 (CPython), Windows 11, AMD64
 
 funcao         metodo      n      m      carga  colisoes_por_insercao  sondagens_busca  pior_busca  tempo_ms 
 -------------  ----------  -----  -----  -----  ---------------------  ---------------  ----------  ---------
-      divisao      linear  20000  40009  0.500                  0.250            1.494          26     71.115
-      divisao  quadratica  20000  40009  0.500                  0.250            1.426          13     67.344
-      divisao       duplo  20000  40009  0.500                  0.249            1.383          10     61.309
-      divisao    exterior  20000  40009  0.500                  0.213            1.249           6     52.824
-      divisao    interior  20000  34483  0.500                  0.239            1.288           6     35.679
-      divisao      baldes  20000  10007  0.500                  0.570            1.047           6     58.202
-multiplicacao      linear  20000  40009  0.500                  0.249            1.492          21     71.226
-multiplicacao  quadratica  20000  40009  0.500                  0.250            1.431          14     72.519
-multiplicacao       duplo  20000  40009  0.500                  0.254            1.393          11     71.933
-multiplicacao    exterior  20000  40009  0.500                  0.216            1.254           6     45.904
-multiplicacao    interior  20000  34483  0.500                  0.243            1.292           6     62.319
-multiplicacao      baldes  20000  10007  0.500                  0.569            1.046           6     67.664
-        dobra      linear  20000  40009  0.500                  0.740         4758.811       19788  34814.859
-        dobra  quadratica  20000  40009  0.500                  0.740           49.262         143    571.316
-        dobra       duplo  20000  40009  0.500                  0.599            1.984          37    107.778
-        dobra    exterior  20000  40009  0.500                  0.554            1.967           9     92.812
-        dobra    interior  20000  34483  0.500                  0.554            1.967           9     81.634
-        dobra      baldes  20000  10007  0.500                  0.570            1.048           5     98.301
-meio_quadrado      linear  20000  40009  0.500                  0.257            1.577          39     89.999
-meio_quadrado  quadratica  20000  40009  0.500                  0.256            1.471          21     90.089
-meio_quadrado       duplo  20000  40009  0.500                  0.254            1.390          13     93.427
-meio_quadrado    exterior  20000  40009  0.500                  0.218            1.258           6     77.197
-meio_quadrado    interior  20000  34483  0.500                  0.245            1.295           5     66.454
-meio_quadrado      baldes  20000  10007  0.500                  0.569            1.048           7     82.209
-     extracao      linear  20000  40009  0.500                  0.261            1.580          32     84.863
-     extracao  quadratica  20000  40009  0.500                  0.261            1.474          13     88.920
-     extracao       duplo  20000  40009  0.500                  0.261            1.401          11     91.788
-     extracao    exterior  20000  40009  0.500                  0.219            1.259           5     66.725
-     extracao    interior  20000  34483  0.500                  0.245            1.296           5     64.301
-     extracao      baldes  20000  10007  0.500                  0.570            1.049           8     88.662
-         raiz      linear  20000  40009  0.500                  0.252            1.513          23     79.585
-         raiz  quadratica  20000  40009  0.500                  0.251            1.434          16     80.296
-         raiz       duplo  20000  40009  0.500                  0.249            1.386          13     90.151
-         raiz    exterior  20000  40009  0.500                  0.214            1.251           5     73.731
-         raiz    interior  20000  34483  0.500                  0.242            1.290           5     56.729
-         raiz      baldes  20000  10007  0.500                  0.573            1.051           6     77.741
-    universal      linear  20000  40009  0.500                  0.250            1.504          26     68.474
-    universal  quadratica  20000  40009  0.500                  0.250            1.434          15     75.600
-    universal       duplo  20000  40009  0.500                  0.250            1.380          11    116.556
-    universal    exterior  20000  40009  0.500                  0.213            1.252           6     48.524
-    universal    interior  20000  34483  0.500                  0.239            1.286           6     42.674
-    universal      baldes  20000  10007  0.500                  0.570            1.049           5     59.878
+      divisao      linear  20000  40009  0.500                  0.250            1.494          26     61.399
+      divisao  quadratica  20000  40009  0.500                  0.250            1.426          13     81.362
+      divisao       duplo  20000  40009  0.500                  0.252            1.387          11     76.245
+      divisao    exterior  20000  40009  0.500                  0.213            1.249           6     50.027
+      divisao    interior  20000  34483  0.500                  0.239            1.288           6     39.760
+      divisao      baldes  20000  10007  0.500                  0.570            1.047           6     55.971
+multiplicacao      linear  20000  40009  0.500                  0.247            1.496          26     67.148
+multiplicacao  quadratica  20000  40009  0.500                  0.248            1.432          13     73.299
+multiplicacao       duplo  20000  40009  0.500                  0.250            1.392          12     71.827
+multiplicacao    exterior  20000  40009  0.500                  0.213            1.250           5     52.505
+multiplicacao    interior  20000  34483  0.500                  0.245            1.294           5     46.927
+multiplicacao      baldes  20000  10007  0.500                  0.570            1.048           7     58.735
+        dobra      linear  20000  40009  0.500                  0.740         4758.811       19788  31811.128
+        dobra  quadratica  20000  40009  0.500                  0.740           49.262         143    700.953
+        dobra       duplo  20000  40009  0.500                  0.599            1.985          33    107.879
+        dobra    exterior  20000  40009  0.500                  0.554            1.967           9     84.753
+        dobra    interior  20000  34483  0.500                  0.593            2.036          10     82.611
+        dobra      baldes  20000  10007  0.500                  0.570            1.048           5     95.181
+meio_quadrado      linear  20000  40009  0.500                  0.260            1.569          33     84.219
+meio_quadrado  quadratica  20000  40009  0.500                  0.259            1.472          14     84.018
+meio_quadrado       duplo  20000  40009  0.500                  0.255            1.390          12     81.997
+meio_quadrado    exterior  20000  40009  0.500                  0.218            1.257           5     58.785
+meio_quadrado    interior  20000  34483  0.500                  0.242            1.291           6     63.825
+meio_quadrado      baldes  20000  10007  0.500                  0.568            1.045           7    126.826
+     extracao      linear  20000  40009  0.500                  0.261            1.580          32     77.078
+     extracao  quadratica  20000  40009  0.500                  0.261            1.474          13     78.157
+     extracao       duplo  20000  40009  0.500                  0.258            1.403          12     84.134
+     extracao    exterior  20000  40009  0.500                  0.219            1.259           5     57.113
+     extracao    interior  20000  34483  0.500                  0.245            1.296           5     54.576
+     extracao      baldes  20000  10007  0.500                  0.570            1.049           8     84.600
+         raiz      linear  20000  40009  0.500                  0.256            1.509          19     81.405
+         raiz  quadratica  20000  40009  0.500                  0.254            1.434          21     83.518
+         raiz       duplo  20000  40009  0.500                  0.255            1.390          13     84.179
+         raiz    exterior  20000  40009  0.500                  0.215            1.251           5     65.338
+         raiz    interior  20000  34483  0.500                  0.241            1.291           5     51.070
+         raiz      baldes  20000  10007  0.500                  0.569            1.053           6     71.437
+    universal      linear  20000  40009  0.500                  0.249            1.494          26     67.314
+    universal  quadratica  20000  40009  0.500                  0.248            1.427          15     74.964
+    universal       duplo  20000  40009  0.500                  0.247            1.384          11     72.241
+    universal    exterior  20000  40009  0.500                  0.211            1.248           6     47.651
+    universal    interior  20000  34483  0.500                  0.238            1.287           6     42.870
+    universal      baldes  20000  10007  0.500                  0.571            1.049           6     65.909

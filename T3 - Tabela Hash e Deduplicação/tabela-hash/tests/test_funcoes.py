@@ -17,7 +17,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 class TesteFuncoes(unittest.TestCase):
     def test_todas_no_intervalo_e_deterministicas(self):
         rng = random.Random(5)
-        chaves = [0, 1, 9, 10, 120066108, 10 ** 18 + 3] + [rng.randrange(10 ** 12) for _ in range(300)]
+        chaves = [0, 1, 9, 10, 925000001, 10 ** 18 + 3] + [rng.randrange(10 ** 12) for _ in range(300)]
         for nome in FUNCOES:
             f = por_nome(nome, semente=1) if nome == "universal" else por_nome(nome)
             g = por_nome(nome, semente=1) if nome == "universal" else por_nome(nome)
@@ -72,7 +72,7 @@ class TesteFuncoes(unittest.TestCase):
 
 class TesteChaves(unittest.TestCase):
     def test_conversoes(self):
-        self.assertEqual(chave_para_inteiro(120066108), 120066108)
+        self.assertEqual(chave_para_inteiro(925000001), 925000001)
         self.assertEqual(chave_para_inteiro(-5), 5)
         self.assertNotEqual(chave_para_inteiro("ab"), chave_para_inteiro("ba"))
         self.assertNotEqual(chave_para_inteiro(("a", "b")), chave_para_inteiro(("b", "a")))
