@@ -1,0 +1,5 @@
+# Dependências de DESENVOLVIMENTO: tudo de requirements.txt + geração dos PDFs.
+# Instale este arquivo para rodar a suíte completa (278 testes, nenhum pulado)
+# e gerar docs/folha_rosto.pdf, docs/relatorio.pdf e docs/relatorio_completo.pdf.
+-r requirements.txt
+reportlab>=5.1

@@ -1,0 +1,6 @@
+25 palavras distintas, 37 ocorrências
+
+'item'         -> [(2, 6), (2, 9), (3, 10)]
+'lista'        -> [(2, 2), (2, 11)]
+'fila'         -> [(3, 2)]
+'inexistente'  -> []

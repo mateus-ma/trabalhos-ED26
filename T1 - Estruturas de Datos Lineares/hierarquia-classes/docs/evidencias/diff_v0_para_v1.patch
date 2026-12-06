@@ -1,0 +1,114 @@
+diff -ru docs/evidencias/v0_codigo_bruto_ia/estruturas/base.py estruturas/base.py
+--- docs/evidencias/v0_codigo_bruto_ia/estruturas/base.py	2026-11-24 16:48:42.579642955 -0300
++++ estruturas/base.py	2026-11-24 16:44:36.374514000 -0300
+@@ -365,7 +365,8 @@
+ 
+     def troca(self, i: int) -> None:
+         """Troca os itens das posições ``i`` e ``i+1`` (0 ≤ i ≤ n-2)."""
+-        if not isinstance(i, int) or not 0 <= i < self._tamanho - 1:
++        if (not isinstance(i, int) or isinstance(i, bool)
++                or not 0 <= i < self._tamanho - 1):
+             raise PosicaoInvalidaError(
+                 f"não há par de posições sucessivas a partir de {i!r} "
+                 f"(comprimento {self._tamanho})")
+diff -ru docs/evidencias/v0_codigo_bruto_ia/estruturas/listas.py estruturas/listas.py
+--- docs/evidencias/v0_codigo_bruto_ia/estruturas/listas.py	2026-11-24 16:48:19.781489969 -0300
++++ estruturas/listas.py	2026-11-24 16:44:56.545009000 -0300
+@@ -139,9 +139,9 @@
+         """Devolve uma lista compatível cujos nós podem ser absorvidos."""
+         if not isinstance(outra, EstruturaLinear):
+             raise TypeError("esperava uma estrutura linear")
+-        incompativel = (not isinstance(outra, ListaEncadeada)
+-                        or outra._classe_no is not self._classe_no)
+-        if copiar or outra is self or incompativel:
++        # Só se movem nós entre listas da MESMA classe; qualquer outra
++        # estrutura é copiada (a original permanece intacta).
++        if copiar or outra is self or type(outra) is not type(self):
+             return type(self)(list(outra), chave=self._chave)
+         return outra
+ 
+diff -ru docs/evidencias/v0_codigo_bruto_ia/aplicacoes/bandejao.py aplicacoes/bandejao.py
+--- docs/evidencias/v0_codigo_bruto_ia/aplicacoes/bandejao.py	2026-11-24 16:48:19.784494151 -0300
++++ aplicacoes/bandejao.py	2026-11-24 16:46:06.170798000 -0300
+@@ -23,6 +23,7 @@
+ class Pedido:
+     usuario: str
+     nome: str = ""
++    hora_prevista: Optional[datetime] = None     # última previsão INFORMADA ao usuário
+ 
+     @property
+     def chave(self) -> str:
+@@ -77,10 +78,17 @@
+         return {ped.usuario: self._hora_da_posicao(i, agora)
+                 for i, ped in enumerate(self.fila)}
+ 
+-    def _diferencas(self, antes: Dict[str, datetime], agora: datetime) -> List[Atualizacao]:
++    def _diferencas(self, agora: datetime) -> List[Atualizacao]:
++        """Compara a previsão atual com a última informada a cada usuário,
++        devolve o que mudou e registra a nova previsão como informada."""
+         depois = self._previsoes(agora)
+-        return [Atualizacao(u, antes[u], h) for u, h in depois.items()
+-                if u in antes and antes[u] != h]
++        mudancas = []
++        for ped in self.fila:
++            nova = depois[ped.usuario]
++            if ped.hora_prevista != nova:
++                mudancas.append(Atualizacao(ped.usuario, ped.hora_prevista, nova))
++                ped.hora_prevista = nova
++        return mudancas
+ 
+     def previsao_para_novo_usuario(self, agora: Optional[datetime] = None) -> Contador:
+         """Tempo de espera que um usuário teria se entrasse agora na fila."""
+@@ -106,7 +114,9 @@
+         if self.fila.esta_vazia():
+             self._pronto = agora + self.tempo_medio
+             self._inicio_atend = agora
+-        self.fila.enfileira(Pedido(usuario, nome))
++        pedido = Pedido(usuario, nome)
++        self.fila.enfileira(pedido)
++        pedido.hora_prevista = self._hora_da_posicao(len(self.fila) - 1, agora)
+         return self.contador(usuario, agora)
+ 
+     def desiste(self, usuario: str, agora: Optional[datetime] = None) -> List[Atualizacao]:
+@@ -115,11 +125,10 @@
+         pos = self.fila.indice_da_chave(usuario)
+         if pos is None:
+             raise ChaveNaoEncontradaError(f"usuário {usuario!r} não está na fila")
+-        antes = self._previsoes(agora)
+         self.fila.remove_na_posicao(pos)
+         if pos == 0:
+             self._proximo_assume(max(self._pronto, agora))   # prato em preparo é reaproveitado
+-        return self._diferencas(antes, agora)
++        return self._diferencas(agora)
+ 
+     def nao_compareceu(self, agora: Optional[datetime] = None) -> Tuple[Pedido, List[Atualizacao]]:
+         """O prato da frente está pronto e o dono não apareceu: o próximo assume
+@@ -129,10 +138,9 @@
+             raise EstruturaVaziaError("fila vazia")
+         if agora < self._pronto:
+             raise ValueError("o prato da frente ainda não ficou pronto")
+-        antes = self._previsoes(agora)
+         ausente = self.fila.desenfileira()
+         self._proximo_assume(agora)
+-        return ausente, self._diferencas(antes, agora)
++        return ausente, self._diferencas(agora)
+ 
+     def entrega(self, agora: Optional[datetime] = None) -> Tuple[Pedido, List[Atualizacao]]:
+         """O prato da frente foi entregue em ``agora`` (real).
+@@ -145,7 +153,6 @@
+         agora = self._agora(agora)
+         if self.fila.esta_vazia():
+             raise EstruturaVaziaError("fila vazia")
+-        antes = self._previsoes(agora)
+         if abs(agora - self._pronto) > self.tolerancia:
+             observado = max(agora - self._inicio_atend, timedelta(seconds=1))
+             self.tempo_medio = (1 - self.alfa) * self.tempo_medio + self.alfa * observado
+@@ -153,7 +160,7 @@
+         if not self.fila.esta_vazia():
+             self._inicio_atend = agora
+             self._pronto = agora + self.tempo_medio
+-        return entregue, self._diferencas(antes, agora)
++        return entregue, self._diferencas(agora)
+ 
+     def _proximo_assume(self, pronto: datetime) -> None:
+         if self.fila.esta_vazia():

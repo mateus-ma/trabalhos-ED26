@@ -1,0 +1,5 @@
+# Dependências para USAR o projeto.
+# O núcleo (estruturas/ e aplicacoes/) usa apenas a biblioteca padrão do Python.
+# matplotlib: EditorDeFiguras.desenha(), docs/gerar_figuras.py e o teste
+#             test_desenha_com_matplotlib (sem ele esse teste é pulado).
+matplotlib>=3.10
