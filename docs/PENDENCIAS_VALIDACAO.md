@@ -5,8 +5,8 @@ Controle interno (o relatório não menciona pendências). Ao resolver um item, 
 ## Decisões do grupo
 - [x] **P1 — Dataset.** O CSV sintético de alunos (`dados/gerar_dataset.py`, semente 2026, 25 000 linhas,
   5 000 duplicatas com gabarito exato) é o dataset final; não haverá dataset real. (usuário, 06/12/2026)
-- [ ] **P2 — Chave de deduplicação.** Padrão: registro inteiro normalizado. Com `--colunas dre`, mantém o 1º registro
-  de cada DRE (no dataset atual o resultado é o mesmo: 20 000 / 5 000).
+- [x] **P2 — Chave de deduplicação.** Padrão mantido: registro inteiro normalizado. Com `--colunas dre`, mantém o 1º
+  registro de cada DRE (no dataset atual o resultado é o mesmo: 20 000 / 5 000). (Ramon, 06/12/2026)
 - [x] **P3 — Nome.** "Tarefa 07", com o título do enunciado: "Tabela de Hashing" (`AVALIACAO`/`TITULO` em
   `docs/gerar_relatorio.py`). (usuário, 06/12/2026)
 - [x] **P4 — Integrantes.** Os mesmos da T1. (usuário, 06/12/2026)
@@ -22,6 +22,6 @@ Controle interno (o relatório não menciona pendências). Ao resolver um item, 
 - [ ] **I3 — Aceite do PR #2** no repositório do grupo (decisão do grupo).
 
 ## Revisão humana
-- [ ] **R1** — Ler o relatório completo; conferir o post-mortem (§10) contra `docs/evidencias/`.
+- [x] **R1** — Ler o relatório completo; conferir o post-mortem (§10) contra `docs/evidencias/`. (Ramon, 06/12/2026)
 - [ ] **R2** — Conferir que os prompts em `log_de_prompts_NN.md` são todos os usados (se houver prompts de outras
   ferramentas ou sessões fora do Claude Code, acrescentar um novo arquivo, sem editar os existentes).
