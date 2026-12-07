@@ -23,5 +23,6 @@ Controle interno (o relatório não menciona pendências). Ao resolver um item, 
 
 ## Revisão humana
 - [x] **R1** — Ler o relatório completo; conferir o post-mortem (§10) contra `docs/evidencias/`. (Ramon, 06/12/2026)
-- [ ] **R2** — Conferir que os prompts em `log_de_prompts_NN.md` são todos os usados (se houver prompts de outras
-  ferramentas ou sessões fora do Claude Code, acrescentar um novo arquivo, sem editar os existentes).
+- [x] **R2** — Conferir que os prompts em `log_de_prompts_NN.md` são todos os usados (se houver prompts de outras
+  ferramentas ou sessões fora do Claude Code, acrescentar um novo arquivo, sem editar os existentes). Não houve
+  prompts fora do Claude Code. (Ramon, 06/12/2026)
