@@ -1,0 +1,48 @@
+E1 - funções de hash x métodos de colisão (carga 0.5, sem rehash)
+Chaves: 20000 DREs distintos de dados/alunos.csv
+Python 3.12.10 (CPython), Windows 11, AMD64
+
+funcao         metodo      n      m      carga  colisoes_por_insercao  sondagens_busca  pior_busca  tempo_ms 
+-------------  ----------  -----  -----  -----  ---------------------  ---------------  ----------  ---------
+      divisao      linear  20000  40009  0.500                  0.250            1.494          26     61.399
+      divisao  quadratica  20000  40009  0.500                  0.250            1.426          13     81.362
+      divisao       duplo  20000  40009  0.500                  0.252            1.387          11     76.245
+      divisao    exterior  20000  40009  0.500                  0.213            1.249           6     50.027
+      divisao    interior  20000  34483  0.500                  0.239            1.288           6     39.760
+      divisao      baldes  20000  10007  0.500                  0.570            1.047           6     55.971
+multiplicacao      linear  20000  40009  0.500                  0.247            1.496          26     67.148
+multiplicacao  quadratica  20000  40009  0.500                  0.248            1.432          13     73.299
+multiplicacao       duplo  20000  40009  0.500                  0.250            1.392          12     71.827
+multiplicacao    exterior  20000  40009  0.500                  0.213            1.250           5     52.505
+multiplicacao    interior  20000  34483  0.500                  0.245            1.294           5     46.927
+multiplicacao      baldes  20000  10007  0.500                  0.570            1.048           7     58.735
+        dobra      linear  20000  40009  0.500                  0.740         4758.811       19788  31811.128
+        dobra  quadratica  20000  40009  0.500                  0.740           49.262         143    700.953
+        dobra       duplo  20000  40009  0.500                  0.599            1.985          33    107.879
+        dobra    exterior  20000  40009  0.500                  0.554            1.967           9     84.753
+        dobra    interior  20000  34483  0.500                  0.593            2.036          10     82.611
+        dobra      baldes  20000  10007  0.500                  0.570            1.048           5     95.181
+meio_quadrado      linear  20000  40009  0.500                  0.260            1.569          33     84.219
+meio_quadrado  quadratica  20000  40009  0.500                  0.259            1.472          14     84.018
+meio_quadrado       duplo  20000  40009  0.500                  0.255            1.390          12     81.997
+meio_quadrado    exterior  20000  40009  0.500                  0.218            1.257           5     58.785
+meio_quadrado    interior  20000  34483  0.500                  0.242            1.291           6     63.825
+meio_quadrado      baldes  20000  10007  0.500                  0.568            1.045           7    126.826
+     extracao      linear  20000  40009  0.500                  0.261            1.580          32     77.078
+     extracao  quadratica  20000  40009  0.500                  0.261            1.474          13     78.157
+     extracao       duplo  20000  40009  0.500                  0.258            1.403          12     84.134
+     extracao    exterior  20000  40009  0.500                  0.219            1.259           5     57.113
+     extracao    interior  20000  34483  0.500                  0.245            1.296           5     54.576
+     extracao      baldes  20000  10007  0.500                  0.570            1.049           8     84.600
+         raiz      linear  20000  40009  0.500                  0.256            1.509          19     81.405
+         raiz  quadratica  20000  40009  0.500                  0.254            1.434          21     83.518
+         raiz       duplo  20000  40009  0.500                  0.255            1.390          13     84.179
+         raiz    exterior  20000  40009  0.500                  0.215            1.251           5     65.338
+         raiz    interior  20000  34483  0.500                  0.241            1.291           5     51.070
+         raiz      baldes  20000  10007  0.500                  0.569            1.053           6     71.437
+    universal      linear  20000  40009  0.500                  0.249            1.494          26     67.314
+    universal  quadratica  20000  40009  0.500                  0.248            1.427          15     74.964
+    universal       duplo  20000  40009  0.500                  0.247            1.384          11     72.241
+    universal    exterior  20000  40009  0.500                  0.211            1.248           6     47.651
+    universal    interior  20000  34483  0.500                  0.238            1.287           6     42.870
+    universal      baldes  20000  10007  0.500                  0.571            1.049           6     65.909

@@ -1,0 +1,15 @@
+E5 - deduplicação de dados/alunos.csv com cada método de colisão (função universal)
+Gabarito: {"registros": 25000, "unicos": 20000, "duplicatas": 5000, "duplicatas_exatas": 3027, "duplicatas_de_formatacao": 1973, "semente": 2026}
+Chave = registro inteiro normalizado. Com a chave só 'dre': 20000 únicos, 5000 duplicatas.
+Saída (exterior): saida/alunos_sem_duplicatas.csv
+Exemplos (linha duplicada, linha da 1ª ocorrência, contando a partir de 0 sem o cabeçalho): [(399, 303), (418, 153), (562, 264), (789, 604), (817, 701)]
+Python 3.12.10 (CPython), Windows 11, AMD64
+
+metodo      lidos  unicos  duplicatas  confere_gabarito  sondagens_por_insercao  redimensionamentos  trocas_de_funcao  tempo_ms
+----------  -----  ------  ----------  ----------------  ----------------------  ------------------  ----------------  --------
+  exterior  25000   20000        5000              True                   1.266                   0                 0   403.337
+  interior  25000   20000        5000              True                   1.077                   0                 0   410.261
+    linear  25000   20000        5000              True                   1.588                   0                 0  2422.112
+quadratica  25000   20000        5000              True                   1.393                   1                 0   665.455
+     duplo  25000   20000        5000              True                   1.431                   0                 0   595.647
+    baldes  25000   20000        5000              True                   1.000                   0                 0   656.249

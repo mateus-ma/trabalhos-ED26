@@ -1,0 +1,168 @@
+test_csv_ida_e_volta_e_linha_de_comando (tests.test_deduplicacao.TesteArquivos.test_csv_ida_e_volta_e_linha_de_comando) ... ok
+test_confere_com_o_gabarito_do_gerador (tests.test_deduplicacao.TesteDeduplicador.test_confere_com_o_gabarito_do_gerador) ... ok
+test_funcao_ruim_ainda_deduplica_e_e_trocada (tests.test_deduplicacao.TesteDeduplicador.test_funcao_ruim_ainda_deduplica_e_e_trocada) ... ok
+test_normaliza (tests.test_deduplicacao.TesteDeduplicador.test_normaliza) ... ok
+test_registro_inteiro_normalizado (tests.test_deduplicacao.TesteDeduplicador.test_registro_inteiro_normalizado) ... ok
+test_sem_normalizar_e_por_colunas (tests.test_deduplicacao.TesteDeduplicador.test_sem_normalizar_e_por_colunas) ... ok
+test_merge_sort (tests.test_deduplicacao.TesteOrdenacao.test_merge_sort) ... ok
+test_ordenacao_e_hash_produzem_o_mesmo_resultado (tests.test_deduplicacao.TesteOrdenacao.test_ordenacao_e_hash_produzem_o_mesmo_resultado) ... ok
+test_conversoes (tests.test_funcoes.TesteChaves.test_conversoes) ... ok
+test_independe_do_pythonhashseed (tests.test_funcoes.TesteChaves.test_independe_do_pythonhashseed)
+O hash() embutido de str muda a cada execução; a conversão da tabela não. ... ok
+test_erros (tests.test_funcoes.TesteFuncoes.test_erros) ... ok
+test_multiplicacao_e_raiz_iguais_ao_calculo_em_ponto_flutuante (tests.test_funcoes.TesteFuncoes.test_multiplicacao_e_raiz_iguais_ao_calculo_em_ponto_flutuante) ... ok
+test_primos (tests.test_funcoes.TesteFuncoes.test_primos) ... ok
+test_todas_no_intervalo_e_deterministicas (tests.test_funcoes.TesteFuncoes.test_todas_no_intervalo_e_deterministicas) ... ok
+test_universal_renovada_e_semente (tests.test_funcoes.TesteFuncoes.test_universal_renovada_e_semente) ... ok
+test_valores_conhecidos (tests.test_funcoes.TesteFuncoes.test_valores_conhecidos) ... ok
+test_ao_duplicar_recebe_a_entrada_existente (tests.test_tabelas_contrato.TesteBaldes.test_ao_duplicar_recebe_a_entrada_existente) ... ok
+test_capacidade_total_conta_as_posicoes_dos_baldes (tests.test_tabelas_contrato.TesteBaldes.test_capacidade_total_conta_as_posicoes_dos_baldes) ... ok
+test_chave_ausente (tests.test_tabelas_contrato.TesteBaldes.test_chave_ausente) ... ok
+test_chave_repetida_politicas (tests.test_tabelas_contrato.TesteBaldes.test_chave_repetida_politicas) ... FAIL
+test_chaves_diferentes_com_o_mesmo_inteiro (tests.test_tabelas_contrato.TesteBaldes.test_chaves_diferentes_com_o_mesmo_inteiro) ... ok
+test_crescimento_automatico (tests.test_tabelas_contrato.TesteBaldes.test_crescimento_automatico) ... ok
+test_estatisticas_e_custos (tests.test_tabelas_contrato.TesteBaldes.test_estatisticas_e_custos) ... ok
+test_funcao_ruim_e_trocada_pela_politica (tests.test_tabelas_contrato.TesteBaldes.test_funcao_ruim_e_trocada_pela_politica) ... ok
+test_insere_busca_remove (tests.test_tabelas_contrato.TesteBaldes.test_insere_busca_remove) ... ok
+test_mapeamento_e_iteracao (tests.test_tabelas_contrato.TesteBaldes.test_mapeamento_e_iteracao) ... ok
+test_modelo_aleatorio_contra_dict (tests.test_tabelas_contrato.TesteBaldes.test_modelo_aleatorio_contra_dict) ... ok
+test_muitas_remocoes_limpam_lapides (tests.test_tabelas_contrato.TesteBaldes.test_muitas_remocoes_limpam_lapides) ... ok
+test_sem_redimensionar_lanca_tabela_cheia (tests.test_tabelas_contrato.TesteBaldes.test_sem_redimensionar_lanca_tabela_cheia) ... ok
+test_tipos_de_chave (tests.test_tabelas_contrato.TesteBaldes.test_tipos_de_chave) ... ok
+test_todas_as_chaves_no_mesmo_endereco (tests.test_tabelas_contrato.TesteBaldes.test_todas_as_chaves_no_mesmo_endereco) ... ok
+test_capacidade_vira_primo_e_repr (tests.test_tabelas_contrato.TesteCriacao.test_capacidade_vira_primo_e_repr) ... ok
+test_parametros_invalidos (tests.test_tabelas_contrato.TesteCriacao.test_parametros_invalidos) ... ok
+test_ao_duplicar_recebe_a_entrada_existente (tests.test_tabelas_contrato.TesteDuplo.test_ao_duplicar_recebe_a_entrada_existente) ... ok
+test_chave_ausente (tests.test_tabelas_contrato.TesteDuplo.test_chave_ausente) ... ok
+test_chave_repetida_politicas (tests.test_tabelas_contrato.TesteDuplo.test_chave_repetida_politicas) ... FAIL
+test_chaves_diferentes_com_o_mesmo_inteiro (tests.test_tabelas_contrato.TesteDuplo.test_chaves_diferentes_com_o_mesmo_inteiro) ... ok
+test_crescimento_automatico (tests.test_tabelas_contrato.TesteDuplo.test_crescimento_automatico) ... ok
+test_estatisticas_e_custos (tests.test_tabelas_contrato.TesteDuplo.test_estatisticas_e_custos) ... ok
+test_funcao_ruim_e_trocada_pela_politica (tests.test_tabelas_contrato.TesteDuplo.test_funcao_ruim_e_trocada_pela_politica) ... FAIL
+test_insere_busca_remove (tests.test_tabelas_contrato.TesteDuplo.test_insere_busca_remove) ... ok
+test_mapeamento_e_iteracao (tests.test_tabelas_contrato.TesteDuplo.test_mapeamento_e_iteracao) ... ok
+test_modelo_aleatorio_contra_dict (tests.test_tabelas_contrato.TesteDuplo.test_modelo_aleatorio_contra_dict) ... ok
+test_muitas_remocoes_limpam_lapides (tests.test_tabelas_contrato.TesteDuplo.test_muitas_remocoes_limpam_lapides) ... ok
+test_sem_redimensionar_lanca_tabela_cheia (tests.test_tabelas_contrato.TesteDuplo.test_sem_redimensionar_lanca_tabela_cheia) ... ok
+test_tipos_de_chave (tests.test_tabelas_contrato.TesteDuplo.test_tipos_de_chave) ... ok
+test_todas_as_chaves_no_mesmo_endereco (tests.test_tabelas_contrato.TesteDuplo.test_todas_as_chaves_no_mesmo_endereco) ... ok
+test_ao_duplicar_recebe_a_entrada_existente (tests.test_tabelas_contrato.TesteExterior.test_ao_duplicar_recebe_a_entrada_existente) ... ok
+test_chave_ausente (tests.test_tabelas_contrato.TesteExterior.test_chave_ausente) ... ok
+test_chave_repetida_politicas (tests.test_tabelas_contrato.TesteExterior.test_chave_repetida_politicas) ... FAIL
+test_chaves_diferentes_com_o_mesmo_inteiro (tests.test_tabelas_contrato.TesteExterior.test_chaves_diferentes_com_o_mesmo_inteiro) ... ok
+test_crescimento_automatico (tests.test_tabelas_contrato.TesteExterior.test_crescimento_automatico) ... ok
+test_estatisticas_e_custos (tests.test_tabelas_contrato.TesteExterior.test_estatisticas_e_custos) ... ok
+test_funcao_ruim_e_trocada_pela_politica (tests.test_tabelas_contrato.TesteExterior.test_funcao_ruim_e_trocada_pela_politica) ... ok
+test_insere_busca_remove (tests.test_tabelas_contrato.TesteExterior.test_insere_busca_remove) ... ok
+test_maior_cadeia (tests.test_tabelas_contrato.TesteExterior.test_maior_cadeia) ... ok
+test_mapeamento_e_iteracao (tests.test_tabelas_contrato.TesteExterior.test_mapeamento_e_iteracao) ... ok
+test_modelo_aleatorio_contra_dict (tests.test_tabelas_contrato.TesteExterior.test_modelo_aleatorio_contra_dict) ... ok
+test_muitas_remocoes_limpam_lapides (tests.test_tabelas_contrato.TesteExterior.test_muitas_remocoes_limpam_lapides) ... ok
+test_sem_redimensionar_lanca_tabela_cheia (tests.test_tabelas_contrato.TesteExterior.test_sem_redimensionar_lanca_tabela_cheia) ... ok
+test_tipos_de_chave (tests.test_tabelas_contrato.TesteExterior.test_tipos_de_chave) ... ok
+test_todas_as_chaves_no_mesmo_endereco (tests.test_tabelas_contrato.TesteExterior.test_todas_as_chaves_no_mesmo_endereco) ... ok
+test_ao_duplicar_recebe_a_entrada_existente (tests.test_tabelas_contrato.TesteInterior.test_ao_duplicar_recebe_a_entrada_existente) ... ok
+test_chave_ausente (tests.test_tabelas_contrato.TesteInterior.test_chave_ausente) ... ok
+test_chave_repetida_politicas (tests.test_tabelas_contrato.TesteInterior.test_chave_repetida_politicas) ... FAIL
+test_chaves_diferentes_com_o_mesmo_inteiro (tests.test_tabelas_contrato.TesteInterior.test_chaves_diferentes_com_o_mesmo_inteiro) ... ok
+test_crescimento_automatico (tests.test_tabelas_contrato.TesteInterior.test_crescimento_automatico) ... ok
+test_estatisticas_e_custos (tests.test_tabelas_contrato.TesteInterior.test_estatisticas_e_custos) ... ok
+test_funcao_ruim_e_trocada_pela_politica (tests.test_tabelas_contrato.TesteInterior.test_funcao_ruim_e_trocada_pela_politica) ... ok
+test_insere_busca_remove (tests.test_tabelas_contrato.TesteInterior.test_insere_busca_remove) ... ok
+test_mapeamento_e_iteracao (tests.test_tabelas_contrato.TesteInterior.test_mapeamento_e_iteracao) ... ok
+test_modelo_aleatorio_contra_dict (tests.test_tabelas_contrato.TesteInterior.test_modelo_aleatorio_contra_dict) ... ok
+test_muitas_remocoes_limpam_lapides (tests.test_tabelas_contrato.TesteInterior.test_muitas_remocoes_limpam_lapides) ... ok
+test_porao_existe (tests.test_tabelas_contrato.TesteInterior.test_porao_existe) ... ok
+test_sem_redimensionar_lanca_tabela_cheia (tests.test_tabelas_contrato.TesteInterior.test_sem_redimensionar_lanca_tabela_cheia) ... ok
+test_tipos_de_chave (tests.test_tabelas_contrato.TesteInterior.test_tipos_de_chave) ... ok
+test_todas_as_chaves_no_mesmo_endereco (tests.test_tabelas_contrato.TesteInterior.test_todas_as_chaves_no_mesmo_endereco) ... ok
+test_ao_duplicar_recebe_a_entrada_existente (tests.test_tabelas_contrato.TesteLinear.test_ao_duplicar_recebe_a_entrada_existente) ... ok
+test_chave_ausente (tests.test_tabelas_contrato.TesteLinear.test_chave_ausente) ... ok
+test_chave_repetida_politicas (tests.test_tabelas_contrato.TesteLinear.test_chave_repetida_politicas) ... FAIL
+test_chaves_diferentes_com_o_mesmo_inteiro (tests.test_tabelas_contrato.TesteLinear.test_chaves_diferentes_com_o_mesmo_inteiro) ... ok
+test_crescimento_automatico (tests.test_tabelas_contrato.TesteLinear.test_crescimento_automatico) ... ok
+test_estatisticas_e_custos (tests.test_tabelas_contrato.TesteLinear.test_estatisticas_e_custos) ... ok
+test_funcao_ruim_e_trocada_pela_politica (tests.test_tabelas_contrato.TesteLinear.test_funcao_ruim_e_trocada_pela_politica) ... ok
+test_insere_busca_remove (tests.test_tabelas_contrato.TesteLinear.test_insere_busca_remove) ... ok
+test_mapeamento_e_iteracao (tests.test_tabelas_contrato.TesteLinear.test_mapeamento_e_iteracao) ... ok
+test_modelo_aleatorio_contra_dict (tests.test_tabelas_contrato.TesteLinear.test_modelo_aleatorio_contra_dict) ... ok
+test_muitas_remocoes_limpam_lapides (tests.test_tabelas_contrato.TesteLinear.test_muitas_remocoes_limpam_lapides) ... ok
+test_sem_redimensionar_lanca_tabela_cheia (tests.test_tabelas_contrato.TesteLinear.test_sem_redimensionar_lanca_tabela_cheia) ... ok
+test_tipos_de_chave (tests.test_tabelas_contrato.TesteLinear.test_tipos_de_chave) ... ok
+test_todas_as_chaves_no_mesmo_endereco (tests.test_tabelas_contrato.TesteLinear.test_todas_as_chaves_no_mesmo_endereco) ... ok
+test_ao_duplicar_recebe_a_entrada_existente (tests.test_tabelas_contrato.TesteQuadratica.test_ao_duplicar_recebe_a_entrada_existente) ... ok
+test_carga_maxima_padrao_eh_meio (tests.test_tabelas_contrato.TesteQuadratica.test_carga_maxima_padrao_eh_meio) ... ok
+test_chave_ausente (tests.test_tabelas_contrato.TesteQuadratica.test_chave_ausente) ... ok
+test_chave_repetida_politicas (tests.test_tabelas_contrato.TesteQuadratica.test_chave_repetida_politicas) ... FAIL
+test_chaves_diferentes_com_o_mesmo_inteiro (tests.test_tabelas_contrato.TesteQuadratica.test_chaves_diferentes_com_o_mesmo_inteiro) ... ok
+test_crescimento_automatico (tests.test_tabelas_contrato.TesteQuadratica.test_crescimento_automatico) ... ok
+test_estatisticas_e_custos (tests.test_tabelas_contrato.TesteQuadratica.test_estatisticas_e_custos) ... ok
+test_funcao_ruim_e_trocada_pela_politica (tests.test_tabelas_contrato.TesteQuadratica.test_funcao_ruim_e_trocada_pela_politica) ... ok
+test_insere_busca_remove (tests.test_tabelas_contrato.TesteQuadratica.test_insere_busca_remove) ... ok
+test_mapeamento_e_iteracao (tests.test_tabelas_contrato.TesteQuadratica.test_mapeamento_e_iteracao) ... ok
+test_modelo_aleatorio_contra_dict (tests.test_tabelas_contrato.TesteQuadratica.test_modelo_aleatorio_contra_dict) ... ok
+test_muitas_remocoes_limpam_lapides (tests.test_tabelas_contrato.TesteQuadratica.test_muitas_remocoes_limpam_lapides) ... ok
+test_sem_redimensionar_lanca_tabela_cheia (tests.test_tabelas_contrato.TesteQuadratica.test_sem_redimensionar_lanca_tabela_cheia) ... ok
+test_tipos_de_chave (tests.test_tabelas_contrato.TesteQuadratica.test_tipos_de_chave) ... ok
+test_todas_as_chaves_no_mesmo_endereco (tests.test_tabelas_contrato.TesteQuadratica.test_todas_as_chaves_no_mesmo_endereco) ... ok
+
+======================================================================
+FAIL: test_chave_repetida_politicas (tests.test_tabelas_contrato.TesteBaldes.test_chave_repetida_politicas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Ramon\Documents\Projetos\tarefa07-tabela-hash\tests\test_tabelas_contrato.py", line 50, in test_chave_repetida_politicas
+    self.assertEqual(t.stats.duplicatas, 3)
+AssertionError: 2 != 3
+
+======================================================================
+FAIL: test_chave_repetida_politicas (tests.test_tabelas_contrato.TesteDuplo.test_chave_repetida_politicas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Ramon\Documents\Projetos\tarefa07-tabela-hash\tests\test_tabelas_contrato.py", line 50, in test_chave_repetida_politicas
+    self.assertEqual(t.stats.duplicatas, 3)
+AssertionError: 2 != 3
+
+======================================================================
+FAIL: test_funcao_ruim_e_trocada_pela_politica (tests.test_tabelas_contrato.TesteDuplo.test_funcao_ruim_e_trocada_pela_politica)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Ramon\Documents\Projetos\tarefa07-tabela-hash\tests\test_tabelas_contrato.py", line 187, in test_funcao_ruim_e_trocada_pela_politica
+    self.assertGreaterEqual(t.stats.trocas_de_funcao, 1)
+AssertionError: 0 not greater than or equal to 1
+
+======================================================================
+FAIL: test_chave_repetida_politicas (tests.test_tabelas_contrato.TesteExterior.test_chave_repetida_politicas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Ramon\Documents\Projetos\tarefa07-tabela-hash\tests\test_tabelas_contrato.py", line 50, in test_chave_repetida_politicas
+    self.assertEqual(t.stats.duplicatas, 3)
+AssertionError: 2 != 3
+
+======================================================================
+FAIL: test_chave_repetida_politicas (tests.test_tabelas_contrato.TesteInterior.test_chave_repetida_politicas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Ramon\Documents\Projetos\tarefa07-tabela-hash\tests\test_tabelas_contrato.py", line 50, in test_chave_repetida_politicas
+    self.assertEqual(t.stats.duplicatas, 3)
+AssertionError: 2 != 3
+
+======================================================================
+FAIL: test_chave_repetida_politicas (tests.test_tabelas_contrato.TesteLinear.test_chave_repetida_politicas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Ramon\Documents\Projetos\tarefa07-tabela-hash\tests\test_tabelas_contrato.py", line 50, in test_chave_repetida_politicas
+    self.assertEqual(t.stats.duplicatas, 3)
+AssertionError: 2 != 3
+
+======================================================================
+FAIL: test_chave_repetida_politicas (tests.test_tabelas_contrato.TesteQuadratica.test_chave_repetida_politicas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Ramon\Documents\Projetos\tarefa07-tabela-hash\tests\test_tabelas_contrato.py", line 50, in test_chave_repetida_politicas
+    self.assertEqual(t.stats.duplicatas, 3)
+AssertionError: 2 != 3
+
+----------------------------------------------------------------------
+Ran 106 tests in 1.245s
+
+FAILED (failures=7)

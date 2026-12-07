@@ -1,0 +1,44 @@
+name: T3 - tabela hash
+
+# Roda só quando a subpasta da T3 (tabela de hashing e deduplicação) ou
+# este arquivo mudam; as demais tarefas do repositório não são afetadas.
+on:
+  push:
+    paths:
+      - "T3 - Tabela Hash e Deduplicação/tabela-hash/**"
+      - ".github/workflows/t3-tabela-hash.yml"
+  pull_request:
+    paths:
+      - "T3 - Tabela Hash e Deduplicação/tabela-hash/**"
+      - ".github/workflows/t3-tabela-hash.yml"
+  workflow_dispatch:
+
+jobs:
+  unittest:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+        include:
+          - os: windows-latest          # o grupo trabalha no Windows
+            python-version: "3.12"
+    defaults:
+      run:
+        shell: bash
+        working-directory: "T3 - Tabela Hash e Deduplicação/tabela-hash"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Instalar dependências
+        run: python -m pip install -r requirements-dev.txt
+      - name: Suíte completa (falha se algum teste for pulado)
+        run: |
+          python -m unittest discover -s tests -t . -v 2>&1 | tee saida_testes.txt
+          if grep -q "skipped" saida_testes.txt; then echo "::error::há testes pulados"; exit 1; fi
+      - name: Gerar os PDFs (verifica o gerador)
+        if: matrix.python-version == '3.12'
+        run: python -m docs.gerar_relatorio
