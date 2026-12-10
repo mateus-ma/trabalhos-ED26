@@ -6,7 +6,7 @@ import tempfile
 from pathlib import Path
 from decimal import Decimal
 
-
+""" Ordenação externa por MergeSort. Coordena a criação dos runs, a intercalação em disco e a escrita do CSV final."""
 def external_merge_sort(source, column, order='asc', *, output=None,
                         buffer_bytes=1048576, key_type='int'):
     source = Path(source)
@@ -22,7 +22,7 @@ def external_merge_sort(source, column, order='asc', *, output=None,
     stats = dict(records=0, runs=0, merges=0, peak_estimated_buffer=0, key_conversions=0)
     with tempfile.TemporaryDirectory(prefix='external_sort_') as tmp:
         root = Path(tmp)
-        def run_path(i):
+        def run_path(i): """Caminho do run temporário. Monta o nome do arquivo do run a partir do seu índice."""
             return root / f'run_{i}.csv'
         with source.open(encoding='utf-8-sig', newline='') as f:
             reader = csv.reader(f, strict=True)
@@ -37,7 +37,7 @@ def external_merge_sort(source, column, order='asc', *, output=None,
                 raise ValueError('Coluna inválida')
             if not 0 <= idx < len(header):
                 raise ValueError('Índice inválido')
-            def key(row):
+            def key(row): """ Validação e conversão da chave. Valida a linha e converte o valor da coluna escolhida para o tipo de ordenação. """
                 if len(row) != len(header) or not row[idx].strip():
                     raise ValueError('Registro inválido ou chave vazia')
                 k = convert(row[idx])
@@ -46,7 +46,7 @@ def external_merge_sort(source, column, order='asc', *, output=None,
                 stats['key_conversions'] += 1
                 return k
             buffer, used = [], 0
-            def flush():
+            def flush(): """ Ordenação e gravação de um run. Ordena o buffer em memória, grava um CSV temporário e esvazia o buffer. """
                 if not buffer:
                     return
                 buffer.sort(key=lambda item: item[0], reverse=reverse)
@@ -67,7 +67,7 @@ def external_merge_sort(source, column, order='asc', *, output=None,
                 stats['records'] += 1
                 stats['peak_estimated_buffer'] = max(stats['peak_estimated_buffer'], used)
             flush()
-        def merge(left, right, dest):
+        def merge(left, right, dest): "Intercalação sequencial de dois runs. Compara as linhas correntes, grava a escolhida e avança no arquivo de origem."
             with left.open(encoding='utf-8', newline='') as lf, right.open(encoding='utf-8', newline='') as rf, dest.open('w', encoding='utf-8', newline='') as df:
                 a, b = csv.reader(lf), csv.reader(rf)
                 w = csv.writer(df)
@@ -93,7 +93,7 @@ def external_merge_sort(source, column, order='asc', *, output=None,
             right.unlink()
             stats['merges'] += 1
             return dest
-        def divide(lo, hi):
+        def divide(lo, hi): """Divisão recursiva dos runs. Um run é o caso-base. Para mais runs, divide o intervalo e intercala as duas metades."""
             if hi-lo == 1:
                 return run_path(lo)
             mid = (lo+hi)//2
