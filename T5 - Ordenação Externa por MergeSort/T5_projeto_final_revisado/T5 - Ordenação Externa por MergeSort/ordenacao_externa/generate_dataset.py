@@ -4,7 +4,7 @@ import csv
 import random
 from pathlib import Path
 
-
+""" Geração do dataset fictício de alunos. Cria o CSV e devolve o tamanho do arquivo em bytes."""
 def generate(path, count=100000, seed=42):
     rng = random.Random(seed)
     ids = list(range(100000000, 100000000 + count))
