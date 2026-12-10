@@ -8,4 +8,4 @@ Os arquivos em v1/ são cópias integrais da primeira implementação produzida 
 ## Etapas 04 e 05 — prompt real
 > Prossiga com as etapas 04 e 05. Faça uma auditoria rigorosa da implementação inicial confrontando cada requisito do PDF do professor. Identifique falhas reais, refatore os códigos, execute testes comparativos entre as versões, meça tempo e memória e preserve todas as evidências para o post-mortem da IA. Gere o projeto atualizado completo.
 
-Refatoração e testes executados pela IA; nenhuma alteração manual comprovada.
+Refatoração e testes executados pela IA.
