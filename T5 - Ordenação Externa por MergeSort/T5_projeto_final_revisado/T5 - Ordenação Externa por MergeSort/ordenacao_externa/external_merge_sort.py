@@ -6,9 +6,12 @@ import tempfile
 from pathlib import Path
 from decimal import Decimal
 
-""" Ordenação externa por MergeSort. Coordena a criação dos runs, a intercalação em disco e a escrita do CSV final."""
+# Ordenação externa por MergeSort
+# Coordena a formação dos runs, a intercalação em disco e a escrita do CSV final.
 def external_merge_sort(source, column, order='asc', *, output=None,
                         buffer_bytes=1048576, key_type='int'):
+    # Validação dos parâmetros
+    # Resolve os caminhos, exige arquivos distintos e configura a ordem e o tipo de chave.
     source = Path(source)
     output = Path(output) if output else source.with_name(source.stem + '_ordenado.csv')
     if source.resolve() == output.resolve() or (output.exists() and source.samefile(output)):
@@ -22,8 +25,13 @@ def external_merge_sort(source, column, order='asc', *, output=None,
     stats = dict(records=0, runs=0, merges=0, peak_estimated_buffer=0, key_conversions=0)
     with tempfile.TemporaryDirectory(prefix='external_sort_') as tmp:
         root = Path(tmp)
-        def run_path(i): """Caminho do run temporário. Monta o nome do arquivo do run a partir do seu índice."""
+
+        # Identificação dos runs temporários
+        # Calcula o caminho de cada run inicial pelo seu índice.
+        def run_path(i):
             return root / f'run_{i}.csv'
+        # Leitura do cabeçalho e seleção da chave
+        # Valida o cabeçalho e localiza a coluna pelo nome ou índice.
         with source.open(encoding='utf-8-sig', newline='') as f:
             reader = csv.reader(f, strict=True)
             header = next(reader, None)
@@ -37,7 +45,10 @@ def external_merge_sort(source, column, order='asc', *, output=None,
                 raise ValueError('Coluna inválida')
             if not 0 <= idx < len(header):
                 raise ValueError('Índice inválido')
-            def key(row): """ Validação e conversão da chave. Valida a linha e converte o valor da coluna escolhida para o tipo de ordenação. """
+
+            # Validação e conversão da chave
+            # Confere o registro e obtém o valor comparável da coluna selecionada.
+            def key(row):
                 if len(row) != len(header) or not row[idx].strip():
                     raise ValueError('Registro inválido ou chave vazia')
                 k = convert(row[idx])
@@ -46,7 +57,10 @@ def external_merge_sort(source, column, order='asc', *, output=None,
                 stats['key_conversions'] += 1
                 return k
             buffer, used = [], 0
-            def flush(): """ Ordenação e gravação de um run. Ordena o buffer em memória, grava um CSV temporário e esvazia o buffer. """
+
+            # Ordenação e gravação de um run
+            # Ordena o buffer em memória, grava um CSV temporário e esvazia o buffer.
+            def flush():
                 if not buffer:
                     return
                 buffer.sort(key=lambda item: item[0], reverse=reverse)
@@ -54,6 +68,8 @@ def external_merge_sort(source, column, order='asc', *, output=None,
                     csv.writer(out).writerows(row for _, row in buffer)
                 stats['runs'] += 1
                 buffer.clear()
+            # Formação dos runs
+            # Lê uma linha por vez e descarrega o buffer antes de exceder o orçamento estimado.
             for row in reader:
                 k = key(row)
                 size = sys.getsizeof(row) + sum(map(sys.getsizeof, row)) + sys.getsizeof(k) + 96
@@ -67,7 +83,10 @@ def external_merge_sort(source, column, order='asc', *, output=None,
                 stats['records'] += 1
                 stats['peak_estimated_buffer'] = max(stats['peak_estimated_buffer'], used)
             flush()
-        def merge(left, right, dest): "Intercalação sequencial de dois runs. Compara as linhas correntes, grava a escolhida e avança no arquivo de origem."
+
+        # Intercalação sequencial de dois runs
+        # Compara os registros correntes, grava o escolhido e avança no arquivo de origem.
+        def merge(left, right, dest):
             with left.open(encoding='utf-8', newline='') as lf, right.open(encoding='utf-8', newline='') as rf, dest.open('w', encoding='utf-8', newline='') as df:
                 a, b = csv.reader(lf), csv.reader(rf)
                 w = csv.writer(df)
@@ -75,6 +94,8 @@ def external_merge_sort(source, column, order='asc', *, output=None,
                 kx = key(x) if x is not None else None
                 ky = key(y) if y is not None else None
                 while x is not None and y is not None:
+                    # Escolha do próximo registro e estabilidade
+                    # Em caso de empate, o run esquerdo fornece o registro que apareceu antes na entrada.
                     if (kx >= ky if reverse else kx <= ky):
                         w.writerow(x)
                         x = next(a, None)
@@ -89,17 +110,26 @@ def external_merge_sort(source, column, order='asc', *, output=None,
                 if y is not None:
                     w.writerow(y)
                     w.writerows(b)
+            # Limpeza dos runs consumidos
+            # Apaga os dois arquivos de entrada após gravar o resultado da intercalação.
             left.unlink()
             right.unlink()
             stats['merges'] += 1
             return dest
-        def divide(lo, hi): """Divisão recursiva dos runs. Um run é o caso-base. Para mais runs, divide o intervalo e intercala as duas metades."""
+
+        # Divisão recursiva dos runs
+        # Um run é o caso-base. Divide o intervalo ao meio e intercala as duas metades.
+        def divide(lo, hi):
             if hi-lo == 1:
                 return run_path(lo)
             mid = (lo+hi)//2
             return merge(divide(lo, mid), divide(mid, hi), root / f'merge_{lo}_{hi}.csv')
+        # Início da intercalação
+        # Chama a divisão sobre todos os runs quando o CSV tem registros.
         final = divide(0, stats['runs']) if stats['runs'] else None
         # Mesmo diretório da saída: substituição atômica no mesmo sistema de arquivos.
+        # Escrita do CSV final
+        # Grava o cabeçalho e o resultado em um arquivo de estágio antes de substituir a saída.
         staged = None
         try:
             with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', newline='', dir=output.parent, prefix='.sort_', delete=False) as f:
